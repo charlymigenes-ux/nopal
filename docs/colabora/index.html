@@ -4,521 +4,255 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Colabora — NOPAL</title>
-<meta name="description" content="Registra tu impresora 3D, láser, CNC o placa electrónica para ayudar a probar y ampliar la compatibilidad de NOPAL.">
-<meta name="theme-color" content="#0a0d09">
+<meta name="description" content="Colabora con NOPAL: personas, talleres, fabricantes y marcas pueden ayudar a ampliar la compatibilidad del dashboard open source para impresoras 3D, láser y CNC.">
+<meta name="theme-color" content="#fcf8f0">
 <link rel="alternate" hreflang="es" href="https://charlymigenes-ux.github.io/nopal/colabora/">
 <link rel="alternate" hreflang="en" href="https://charlymigenes-ux.github.io/nopal/colabora/en/">
 <link rel="alternate" hreflang="x-default" href="https://charlymigenes-ux.github.io/nopal/colabora/">
 <link rel="icon" href="../assets/img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="colabora.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="colabora.css?v=3">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-tester" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3h5v1.5"/><path d="m9 11 1.5 1.5L14 9"/><path d="M9 16.5h6"/></symbol><symbol id="i-fallas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L4 17v3h3l5.5-5.5a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.5-.5-.5-2.5 2.6-2.6Z"/></symbol><symbol id="i-donar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/></symbol><symbol id="i-prestar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13"/><path d="m14 5 3 3-3 3"/><path d="M20 16H7"/><path d="m10 13-3 3 3 3"/></symbol><symbol id="i-vender" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13 21a1.9 1.9 0 0 1-2.7 0L3 13.7V4h9.7l7.9 7.9a1.9 1.9 0 0 1 0 1.5Z"/><circle cx="8" cy="9" r="1.3"/></symbol><symbol id="i-remoto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/><path d="M8.5 11a5 5 0 0 1 7 0"/><path d="M12 13.3v.1"/></symbol><symbol id="i-tecnico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 8-4.5 4 4.5 4"/><path d="m15.5 8 4.5 4-4.5 4"/><path d="m13.5 5.5-3 13"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.8v.1"/></symbol><symbol id="i-integra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5a2 2 0 1 1 4 0V6h3A1.5 1.5 0 0 1 18 7.500v3h1.500a2 2 0 1 1 0 4H18v3a1.500 1.500 0 0 1-1.500 1.500h-3V17a2 2 0 1 0-4 0v2h-3A1.500 1.500 0 0 1 5 17.500v-3H3.500a2 2 0 1 1 0-4H5v-3A1.500 1.500 0 0 1 6.500 6h3Z"/></symbol><symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="m5.5 17 4.5-4 3 2.5 3-3.5 3 3.5"/></symbol><symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 9A8 8 0 0 0 5.3 7.8L4 9.5"/><path d="M4 4.5v5h5"/><path d="M4.5 15a8 8 0 0 0 14.2 1.2L20 14.5"/><path d="M20 19.5v-5h-5"/></symbol><symbol id="i-codigo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></symbol><symbol id="i-comunidad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5a3.2 3.2 0 0 1 0 6"/><path d="M17 14.2a5.5 5.5 0 0 1 3.5 5.3"/></symbol><symbol id="i-equipos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="7" rx="1.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><rect x="3.5" y="14" width="7" height="6" rx="1.5"/><rect x="13.5" y="14" width="7" height="6" rx="1.5"/></symbol><symbol id="i-docs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4.5 4.5V19a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z"/><path d="M14 3.5V8h4.5"/><path d="M9 12.5h6M9 16h6"/></symbol><symbol id="i-privacidad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-3.4 7-9V6l-7-3-7 3v6c0 5.6 7 9 7 9Z"/><path d="m9 11.8 2.1 2.1L15 10"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol></svg>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="../index.html"><span class="mark"><img src="../assets/img/logo.jpg" alt="NOPAL"></span> NOPAL</a>
-    <div class="topbar-links">
-      <a href="../index.html">&larr; Volver al sitio</a>
-      <a href="en/">EN</a>
-      <a class="cta" href="https://github.com/charlymigenes-ux/nopal" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
-        GitHub
-      </a>
-    </div>
-  </div>
+<header class="hdr">
+  <a class="logo-tile" href="../index.html"><img src="../assets/img/logo-vertical.png" alt="NOPAL: volver al sitio" width="335" height="500"></a>
+  <nav class="nav" aria-label="Navegación del sitio">
+    <a href="../index.html">Inicio</a>
+    <a class="active" href="#inicio" aria-current="page">Colabora</a>
+    <a href="../manual/NOPAL_Manual_Usuario.pdf" target="_blank" rel="noopener">Manual</a>
+    <a href="https://github.com/charlymigenes-ux/nopal" target="_blank" rel="noopener">GitHub</a>
+    <a class="lang" data-lang-link href="en/" aria-label="English version">EN</a>
+  </nav>
 </header>
 
-<div class="page wrap">
+<main id="contenido">
 
-  <!-- IZQUIERDA: identidad + navegación de pasos -->
-  <aside class="side-left">
-    <div class="side-brand">
-      <img src="../assets/img/logo-vertical.png" alt="NOPAL">
-      <div class="side-brand-text">NOPAL</div>
+<!-- PANTALLA 1: principal -->
+<section class="screen s-home" data-screen="inicio">
+  <div class="home-head">
+    <div class="titles">
+      <h1 tabindex="-1">Colabora — NOPAL</h1>
+      <p class="subtitle">¿Cómo quieres colaborar? Selecciona una o varias opciones que describan tu forma de ayudar.</p>
+      <a class="maker-jump" href="#fabricantes">Soy fabricante <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-    <div>
-      <div class="eyebrow">Comunidad NOPAL</div>
-      <h1 class="side-title">Registro de<br>colaboración</h1>
-      <p class="side-lead">Tu ayuda nos permite hacer crecer NOPAL y darle compatibilidad real a más equipos del taller y la comunidad.</p>
-    </div>
+    <div class="photo-band"><figure class="photo "><img src="img/impresora-voron.webp" alt="Impresora 3D Voron" decoding="async"></figure><figure class="photo "><img src="img/laser.webp" alt="Cortadora láser" decoding="async"></figure><figure class="photo "><img src="img/cnc.webp" alt="Router CNC de taller" decoding="async"></figure><figure class="photo "><img src="img/electronica.webp" alt="Electrónica de una impresora 3D" decoding="async"></figure></div>
+  </div>
 
-    <nav class="steps-nav" id="steps-nav">
-      <button type="button" class="step-item" data-step="1">
-        <span class="step-circle">01</span>
-        <span class="step-info"><b>Colaboración</b><small>¿Cómo quieres ayudar?</small></span>
-      </button>
-      <button type="button" class="step-item" data-step="2">
-        <span class="step-circle">02</span>
-        <span class="step-info"><b>Equipo</b><small>¿Qué tienes?</small></span>
-      </button>
-      <button type="button" class="step-item" data-step="3">
-        <span class="step-circle">03</span>
-        <span class="step-info"><b>Estado</b><small>Estado actual del equipo</small></span>
-      </button>
-      <button type="button" class="step-item" data-step="4">
-        <span class="step-circle">04</span>
-        <span class="step-info"><b>Detalles</b><small>Información técnica</small></span>
-      </button>
-      <button type="button" class="step-item" data-step="5">
-        <span class="step-circle">05</span>
-        <span class="step-info"><b>Contacto</b><small>Datos para contactarte</small></span>
-      </button>
-    </nav>
-
-    <div class="why-box">
-      <b><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-3.4 7-9V6l-7-3-7 3v6c0 5.6 7 9 7 9Z"/></svg>¿Por qué es importante?</b>
-      <p>Con tu información podemos probar, mejorar e integrar más equipos reales a NOPAL.</p>
-    </div>
-
-    <div class="side-footer-note">JUNTOS HACEMOS CRECER NOPAL <svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-3.4 7-9V6l-7-3-7 3v6c0 5.6 7 9 7 9Z"/></svg></div>
-  </aside>
-
-  <!-- CENTRO: formulario -->
-  <main class="center-panel">
-    <form id="collab-form" novalidate>
-
-      <div class="mobile-summary-toggle" id="mobile-summary-toggle">
-        <span>Ver resumen de tu colaboración</span>
-        <span id="mobile-summary-caret">&#9662;</span>
+  <div class="home-grid">
+    <div class="people">
+      <h2 class="sec-title">Personas y talleres</h2>
+      <div class="opt-grid">
+<label class="opt">
+  <input type="checkbox" value="tester" data-collab="home">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-tester"/></svg></span>
+  <span class="opt-txt"><b>Quiero ser tester</b><span>Probar hardware con NOPAL y reportar resultados.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="fallas" data-collab="home">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-fallas"/></svg></span>
+  <span class="opt-txt"><b>Tengo un equipo con fallas</b><span>Tengo una máquina o placa con una falla parcial o total.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="donar" data-collab="home">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-donar"/></svg></span>
+  <span class="opt-txt"><b>Quiero donar una placa/equipo</b><span>Puedo proporcionar hardware al proyecto para pruebas.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="prestar" data-collab="home">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-prestar"/></svg></span>
+  <span class="opt-txt"><b>Puedo prestar equipo para pruebas</b><span>Puedo prestar temporalmente una máquina o placa.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="vender" data-collab="home">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-vender"/></svg></span>
+  <span class="opt-txt"><b>Tengo hardware para vender</b><span>Tengo una máquina o placa que podría ser útil para el proyecto.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="remoto" data-collab="home">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-remoto"/></svg></span>
+  <span class="opt-txt"><b>Puedo hacer pruebas remotamente</b><span>Puedo realizar pruebas directamente en mi propio taller.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="tecnico" data-collab="home">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-tecnico"/></svg></span>
+  <span class="opt-txt"><b>Quiero colaborar técnicamente</b><span>Puedo ayudar con electrónica, programación, documentación, traducción, diagnóstico o pruebas.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="info" data-collab="home">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span>
+  <span class="opt-txt"><b>Solo quiero compartir información</b><span>Quiero registrar información sobre mi máquina o placa sin otro compromiso.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
       </div>
-
-      <div class="step-progress">
-        <div class="step-progress-label">Paso <b id="mobile-step-current">1</b> de 5</div>
-        <div class="progress-track"><div class="progress-fill" id="mobile-progress-fill"></div></div>
+      <div class="people-bar">
+        <span class="count" data-count aria-live="polite" data-none="Aún no eliges ninguna opción">Aún no eliges ninguna opción</span>
+        <a class="btn btn-green" href="#personas">Continuar con mi colaboración <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-
-      <div class="panel-card">
-
-        <!-- PASO 1 -->
-        <section class="step-panel" data-step="1">
-          <h2>¿Cómo quieres colaborar?</h2>
-          <p class="step-lead">Selecciona una o varias opciones que describan tu forma de ayudar.</p>
-
-          <div class="card-grid" data-group="collaborationTypes">
-            <label class="opt-card">
-              <input type="checkbox" name="collaborationTypes" value="tester">
-              <span class="opt-check"></span>
-              <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.8 19A2 2 0 0 0 6.5 22h11a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 15h9"/></svg></span>
-              <b>Quiero ser tester</b>
-              <p>Probar hardware con NOPAL y reportar resultados.</p>
-            </label>
-            <label class="opt-card">
-              <input type="checkbox" name="collaborationTypes" value="fallas">
-              <span class="opt-check"></span>
-              <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 21 20H3L12 4.5Z"/><path d="M12 10.5v4"/><path d="M12 17.4v.2"/></svg></span>
-              <b>Tengo un equipo con fallas</b>
-              <p>Tengo una máquina o placa con una falla parcial o total.</p>
-            </label>
-            <label class="opt-card">
-              <input type="checkbox" name="collaborationTypes" value="donar">
-              <span class="opt-check"></span>
-              <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E05C6E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10Z"/></svg></span>
-              <b>Quiero donar una placa/equipo</b>
-              <p>Puedo proporcionar hardware al proyecto para pruebas.</p>
-            </label>
-            <label class="opt-card">
-              <input type="checkbox" name="collaborationTypes" value="prestar">
-              <span class="opt-check"></span>
-              <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1.5 1.5 0 0 0 2.1-2.1"/><path d="m13.1 14.9 2.8 2.8a1.5 1.5 0 0 0 2.1-2.1l-5-5"/><path d="M3 10.5 6.5 7h4l4 4"/><path d="M21 10.5 17.5 7h-3"/><path d="m8.5 13.5-2 2a1.5 1.5 0 0 0 2.1 2.1l2-2"/></svg></span>
-              <b>Puedo prestar equipo para pruebas</b>
-              <p>Puedo prestar temporalmente una máquina o placa.</p>
-            </label>
-            <label class="opt-card">
-              <input type="checkbox" name="collaborationTypes" value="vender">
-              <span class="opt-check"></span>
-              <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13 21a1.9 1.9 0 0 1-2.7 0L3 13.7V4h9.7l7.9 7.9a1.9 1.9 0 0 1 0 1.5Z"/><path d="M8 8.2v.1"/></svg></span>
-              <b>Tengo hardware para vender</b>
-              <p>Tengo una máquina o placa que podría ser útil para el proyecto.</p>
-            </label>
-            <label class="opt-card">
-              <input type="checkbox" name="collaborationTypes" value="remoto">
-              <span class="opt-check"></span>
-              <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#5B9BD5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2.5 19.5h19"/></svg></span>
-              <b>Puedo hacer pruebas remotamente</b>
-              <p>Puedo realizar pruebas directamente en mi propio taller.</p>
-            </label>
-            <label class="opt-card wide">
-              <input type="checkbox" name="collaborationTypes" value="tecnico">
-              <span class="opt-check"></span>
-              <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg></span>
-              <span>
-                <b>Quiero colaborar técnicamente</b>
-                <p>Puedo ayudar con electrónica, programación, documentación, traducción, diagnóstico o pruebas.</p>
-              </span>
-            </label>
-            <label class="opt-card wide">
-              <input type="checkbox" name="collaborationTypes" value="info">
-              <span class="opt-check"></span>
-              <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#5B9BD5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8.2v.2"/></svg></span>
-              <span>
-                <b>Solo quiero compartir información</b>
-                <p>Quiero registrar información sobre mi máquina o placa sin otro compromiso.</p>
-              </span>
-            </label>
-          </div>
-          <p class="field-error" id="err-step1" hidden>Selecciona al menos una opción para continuar.</p>
-        </section>
-
-        <!-- PASO 2 -->
-        <section class="step-panel" data-step="2" hidden>
-          <h2>¿Qué tienes?</h2>
-          <p class="step-lead">Cuéntanos qué tipo de equipo o placa quieres registrar.</p>
-
-          <div class="card-grid cols-3" data-group="equipment.type" data-radio="true">
-            <label class="opt-card"><input type="radio" name="equipment.type" value="impresora3d"><span class="opt-check"></span><span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9V4h11v5"/><rect x="3.5" y="9" width="17" height="7" rx="1.6"/><path d="M7 14h10v6H7z"/></svg></span><b>Impresora 3D</b></label>
-            <label class="opt-card"><input type="radio" name="equipment.type" value="laser"><span class="opt-check"></span><span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 14H10l-1 7.5L19.5 10H14l-1-7.5Z"/></svg></span><b>Láser</b></label>
-            <label class="opt-card"><input type="radio" name="equipment.type" value="cnc"><span class="opt-check"></span><span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#5B9BD5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg></span><b>CNC / Router</b></label>
-            <label class="opt-card"><input type="radio" name="equipment.type" value="placa"><span class="opt-check"></span><span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="7.5" width="9" height="9" rx="1.4"/><path d="M10 3.5v4M14 3.5v4M10 16.5v4M14 16.5v4M3.5 10h4M3.5 14h4M16.5 10h4M16.5 14h4"/></svg></span><b>Placa electrónica</b></label>
-            <label class="opt-card"><input type="radio" name="equipment.type" value="esp-arduino"><span class="opt-check"></span><span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="1.6"/><rect x="10" y="10" width="4" height="4" rx="0.8"/><path d="M9 3.5v3M15 3.5v3M9 17.5v3M15 17.5v3M3.5 9h3M3.5 15h3M17.5 9h3M17.5 15h3"/></svg></span><b>ESP32 / ESP8266 / Arduino</b></label>
-            <label class="opt-card"><input type="radio" name="equipment.type" value="accesorio"><span class="opt-check"></span><span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E05C6E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5a2 2 0 1 1 4 0V6h3a1.5 1.5 0 0 1 1.5 1.5v3h1.5a2 2 0 1 1 0 4H18v3a1.5 1.5 0 0 1-1.5 1.5h-3V17a2 2 0 1 0-4 0v2H6.5A1.5 1.5 0 0 1 5 17.5v-3H3.5a2 2 0 1 1 0-4H5v-3A1.5 1.5 0 0 1 6.5 6h3V4.5Z"/></svg></span><b>Accesorio</b></label>
-            <label class="opt-card"><input type="radio" name="equipment.type" value="otro"><span class="opt-check"></span><span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#9ba89c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4"/><path d="M12 16.8v.2"/></svg></span><b>Otro</b></label>
-          </div>
-          <p class="field-error" id="err-step2" hidden>Selecciona el tipo de equipo para continuar.</p>
-
-          <div class="field-grid">
-            <div class="field">
-              <label for="f-brand">Marca <span class="req">*</span></label>
-              <input type="text" id="f-brand" name="equipment.brand" placeholder="Ej. Creality, xTool, genérica...">
-            </div>
-            <div class="field">
-              <label for="f-model">Modelo del equipo <span class="req">*</span></label>
-              <input type="text" id="f-model" name="equipment.model" placeholder="Ej. Ender 3 V2">
-            </div>
-            <div class="field full">
-              <label for="f-customname">Nombre o descripción personalizada <span class="req">*</span></label>
-              <input type="text" id="f-customname" name="equipment.customName" placeholder="CNC router 4x8 casera">
-              <p class="example">Completa Modelo o Nombre/descripción (al menos uno de los dos). Ejemplo de nombre personalizado: "CNC router 4x8 casera" — úsalo si tu equipo no tiene un modelo comercial.</p>
-            </div>
-            <div class="field">
-              <label for="f-boardmanufacturer">Fabricante de la placa</label>
-              <input type="text" id="f-boardmanufacturer" name="equipment.boardManufacturer" placeholder="Ej. MKS, BTT, Makerbase...">
-            </div>
-            <div class="field">
-              <label for="f-boardmodel">Modelo de placa</label>
-              <input type="text" id="f-boardmodel" name="equipment.boardModel" placeholder="Ej. MKS DLC32">
-            </div>
-            <div class="field">
-              <label for="f-quantity">Cantidad de equipos similares</label>
-              <input type="number" id="f-quantity" name="equipment.quantity" min="1" value="1">
-            </div>
-          </div>
-
-          <div class="id-note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#5B9BD5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
-            <div>
-              <b>¿No conoces el modelo de la placa?</b><br>
-              Sube fotografías claras y podremos intentar identificarla.
-            </div>
-          </div>
-
-          <div class="photo-grid">
-            <div>
-              <div class="dropzone" id="dz-equipment" tabindex="0">
-                <div class="dz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13.5" rx="2"/><circle cx="12" cy="13.2" r="3.6"/><path d="M8.5 6.5 10 4h4l1.5 2.5"/></svg></div>
-                <b>Foto del equipo</b>
-                <small>Arrastra una imagen o haz clic para elegir</small>
-                <input type="file" id="dz-equipment-input" accept="image/*">
-              </div>
-              <div class="preview-list" id="dz-equipment-preview"></div>
-            </div>
-            <div>
-              <div class="dropzone" id="dz-board" tabindex="0">
-                <div class="dz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13.5" rx="2"/><circle cx="12" cy="13.2" r="3.6"/><path d="M8.5 6.5 10 4h4l1.5 2.5"/></svg></div>
-                <b>Foto de la placa</b>
-                <small>Arrastra una imagen o haz clic para elegir</small>
-                <input type="file" id="dz-board-input" accept="image/*">
-              </div>
-              <div class="preview-list" id="dz-board-preview"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- PASO 3 -->
-        <section class="step-panel" data-step="3" hidden>
-          <h2>¿Cuál es su estado actual?</h2>
-          <p class="step-lead">Selecciona la opción que mejor describa el estado del equipo o la placa.</p>
-
-          <div class="status-grid" data-group="condition.status" data-radio="true">
-            <label class="status-card"><input type="radio" name="condition.status" value="funciona"><span class="dot"><svg viewBox="0 0 24 24" fill="#58C45D" stroke="#58C45D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/></svg></span><b>Funciona correctamente</b></label>
-            <label class="status-card"><input type="radio" name="condition.status" value="parcial"><span class="dot"><svg viewBox="0 0 24 24" fill="#E8A33D" stroke="#E8A33D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/></svg></span><b>Funciona parcialmente</b></label>
-            <label class="status-card"><input type="radio" name="condition.status" value="falla"><span class="dot"><svg viewBox="0 0 24 24" fill="#E04B4B" stroke="#E04B4B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/></svg></span><b>Tiene una falla</b></label>
-            <label class="status-card"><input type="radio" name="condition.status" value="no-enciende"><span class="dot"><svg viewBox="0 0 24 24" fill="#3a423b" stroke="#5a635b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/></svg></span><b>No enciende</b></label>
-            <label class="status-card"><input type="radio" name="condition.status" value="reemplazada"><span class="dot"><svg viewBox="0 0 24 24" fill="#5B9BD5" stroke="#5B9BD5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/></svg></span><b>Fue reemplazada pero la conservo</b></label>
-            <label class="status-card"><input type="radio" name="condition.status" value="no-seguro"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#9ba89c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.8 10a2.3 2.3 0 1 1 3.1 2.1c-.5.3-.9.8-.9 1.4v.3"/><path d="M12 16.4v.2"/></svg></span><b>No estoy seguro</b></label>
-          </div>
-          <p class="field-error" id="err-step3" hidden>Selecciona el estado del equipo para continuar.</p>
-
-          <div class="subblock" id="problems-block" hidden>
-            <label style="font-size:13px;font-weight:700;">¿Qué problema presenta?</label>
-            <div class="chip-group" data-group="condition.problems">
-              <label class="chip"><input type="checkbox" name="condition.problems" value="usb">USB</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="drivers">Drivers</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="motores">Motores</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="temperaturas">Temperaturas</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="calentadores">Calentadores</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="pantalla">Pantalla</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="wifi">Wi-Fi</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="ethernet">Ethernet</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="firmware">Firmware</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="arranque">Arranque</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="alimentacion">Alimentación</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="comunicacion">Comunicación</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="sensores">Sensores</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="conectores">Conectores</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="daño-fisico">Daño físico</label>
-              <label class="chip"><input type="checkbox" name="condition.problems" value="otro">Otro</label>
-            </div>
-          </div>
-
-          <div class="field full">
-            <label for="f-condition-description">Describe brevemente la falla <span class="hint">opcional</span></label>
-            <textarea id="f-condition-description" name="condition.description" placeholder="La máquina funciona, pero el puerto USB dejó de ser detectado. Reemplacé la placa y todavía conservo la anterior."></textarea>
-          </div>
-        </section>
-
-        <!-- PASO 4 -->
-        <section class="step-panel" data-step="4" hidden>
-          <h2>¿Qué disponibilidad tienes?</h2>
-          <p class="step-lead">Puedes seleccionar varias opciones.</p>
-
-          <div class="chip-group" data-group="availability.options">
-            <label class="chip"><input type="checkbox" name="availability.options" value="personal">Puedo realizar pruebas personalmente</label>
-            <label class="chip"><input type="checkbox" name="availability.options" value="prestar-equipo">Puedo prestar el equipo</label>
-            <label class="chip"><input type="checkbox" name="availability.options" value="prestar-placa">Puedo prestar la placa</label>
-            <label class="chip"><input type="checkbox" name="availability.options" value="donar">Puedo donarlo</label>
-            <label class="chip"><input type="checkbox" name="availability.options" value="vender">Puedo venderlo</label>
-            <label class="chip"><input type="checkbox" name="availability.options" value="enviar">Puedo enviarlo para diagnóstico</label>
-            <label class="chip"><input type="checkbox" name="availability.options" value="remoto">Puedo ayudar remotamente</label>
-            <label class="chip"><input type="checkbox" name="availability.options" value="info">Solo quiero compartir información</label>
-          </div>
-          <p class="field-error" id="err-step4" hidden>Selecciona al menos una opción de disponibilidad.</p>
-
-          <div class="subblock" id="sell-block" hidden>
-            <div class="field-grid">
-              <div class="field">
-                <label for="f-price">Precio aproximado</label>
-                <input type="number" id="f-price" name="availability.askingPrice" min="0" placeholder="0">
-              </div>
-              <div class="field">
-                <label for="f-currency">Moneda</label>
-                <select id="f-currency" name="availability.currency">
-                  <option value="">Selecciona...</option>
-                  <option value="MXN">MXN</option>
-                  <option value="USD">USD</option>
-                  <option value="EUR">EUR</option>
-                  <option value="otra">Otra</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label>Precio negociable</label>
-                <div class="radio-row" data-group="availability.negotiable" data-radio="true">
-                  <label class="radio-pill"><input type="radio" name="availability.negotiable" value="si">Sí</label>
-                  <label class="radio-pill"><input type="radio" name="availability.negotiable" value="no">No</label>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="subblock" id="shipping-block" hidden>
-            <label style="font-size:13px;font-weight:700;">¿Podrías realizar un envío?</label>
-            <div class="radio-row" data-group="availability.shipping" data-radio="true">
-              <label class="radio-pill"><input type="radio" name="availability.shipping" value="si">Sí</label>
-              <label class="radio-pill"><input type="radio" name="availability.shipping" value="no">No</label>
-              <label class="radio-pill"><input type="radio" name="availability.shipping" value="depende">Depende de la ubicación</label>
-            </div>
-          </div>
-
-          <div class="subblock">
-            <span class="step-tag optional">Información técnica — opcional</span>
-            <div class="field-grid">
-              <div class="field">
-                <label for="f-firmware">Firmware</label>
-                <select id="f-firmware" name="technical.firmware">
-                  <option value="">Selecciona...</option>
-                  <option value="klipper">Klipper</option>
-                  <option value="marlin">Marlin</option>
-                  <option value="grbl">GRBL</option>
-                  <option value="fluidnc">FluidNC</option>
-                  <option value="reprapfirmware">RepRapFirmware</option>
-                  <option value="propietario">Firmware propietario</option>
-                  <option value="otro">Otro</option>
-                  <option value="no-se">No sé</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="f-os">Sistema utilizado</label>
-                <select id="f-os" name="technical.operatingSystem">
-                  <option value="">Selecciona...</option>
-                  <option value="linux">Linux</option>
-                  <option value="windows">Windows</option>
-                  <option value="macos">macOS</option>
-                  <option value="android">Android</option>
-                  <option value="otro">Otro</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label>Conectividad</label>
-                <div class="chip-group" data-group="technical.connections">
-                  <label class="chip"><input type="checkbox" name="technical.connections" value="usb">USB</label>
-                  <label class="chip"><input type="checkbox" name="technical.connections" value="serial-uart">Serial / UART</label>
-                  <label class="chip"><input type="checkbox" name="technical.connections" value="wifi">Wi-Fi</label>
-                  <label class="chip"><input type="checkbox" name="technical.connections" value="ethernet">Ethernet</label>
-                  <label class="chip"><input type="checkbox" name="technical.connections" value="bluetooth">Bluetooth</label>
-                  <label class="chip"><input type="checkbox" name="technical.connections" value="can">CAN</label>
-                  <label class="chip"><input type="checkbox" name="technical.connections" value="otra">Otra</label>
-                </div>
-              </div>
-              <div class="field full">
-                <label>Nivel</label>
-                <div class="radio-row" data-group="technical.experienceLevel" data-radio="true">
-                  <label class="radio-pill"><input type="radio" name="technical.experienceLevel" value="principiante">Principiante</label>
-                  <label class="radio-pill"><input type="radio" name="technical.experienceLevel" value="intermedio">Intermedio</label>
-                  <label class="radio-pill"><input type="radio" name="technical.experienceLevel" value="avanzado">Avanzado</label>
-                  <label class="radio-pill"><input type="radio" name="technical.experienceLevel" value="tecnico">Técnico / desarrollador</label>
-                </div>
-              </div>
-              <div class="field full">
-                <label for="f-tech-notes">Información técnica adicional</label>
-                <textarea id="f-tech-notes" name="technical.notes" placeholder="Detalles de configuración, versiones, modificaciones..."></textarea>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- PASO 5 -->
-        <section class="step-panel" data-step="5" hidden>
-          <h2>Datos de contacto</h2>
-          <p class="step-lead">Solo lo necesario para poder escribirte. No pedimos tu domicilio completo.</p>
-
-          <div class="field-grid">
-            <div class="field">
-              <label for="f-name">Nombre o alias <span class="req">*</span></label>
-              <input type="text" id="f-name" name="contact.name" required>
-            </div>
-            <div class="field">
-              <label for="f-email">Correo electrónico <span class="req">*</span></label>
-              <input type="email" id="f-email" name="contact.email" required>
-            </div>
-            <div class="field">
-              <label for="f-country">País <span class="req">*</span></label>
-              <input type="text" id="f-country" name="location.country" required>
-            </div>
-            <div class="field">
-              <label for="f-state">Estado / provincia</label>
-              <input type="text" id="f-state" name="location.state">
-            </div>
-            <div class="field">
-              <label for="f-city">Ciudad</label>
-              <input type="text" id="f-city" name="location.city">
-            </div>
-          </div>
-          <p class="field-error" id="err-step5" hidden>Completa nombre, correo y país para continuar.</p>
-
-          <div class="subblock">
-            <span class="step-tag optional">Contacto opcional</span>
-            <div class="field-grid">
-              <div class="field"><label for="f-facebook">Facebook</label><input type="text" id="f-facebook" name="contact.facebook"></div>
-              <div class="field"><label for="f-discord">Discord</label><input type="text" id="f-discord" name="contact.discord"></div>
-              <div class="field"><label for="f-github">GitHub</label><input type="text" id="f-github" name="contact.github"></div>
-              <div class="field"><label for="f-telegram">Telegram</label><input type="text" id="f-telegram" name="contact.telegram"></div>
-              <div class="field"><label for="f-whatsapp">WhatsApp</label><input type="tel" id="f-whatsapp" name="contact.whatsapp"></div>
-              <div class="field"><label for="f-other-contact">Otro</label><input type="text" id="f-other-contact" name="contact.other"></div>
-            </div>
-          </div>
-
-          <label class="consent-row">
-            <input type="checkbox" id="f-consent" name="consent" required>
-            <span>Acepto que el equipo de NOPAL me contacte respecto a esta colaboración.</span>
-          </label>
-          <p class="field-error" id="err-consent" hidden>Debes aceptar para poder enviar el registro.</p>
-
-          <div id="demo-notice" class="warn-note" hidden></div>
-        </section>
-
-      </div>
-
-      <div class="form-actions">
-        <button type="button" id="btn-clear" class="btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="#9ba89c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M6.5 7 7.4 19a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg>Borrar formulario</button>
-        <div class="nav-buttons">
-          <button type="button" id="btn-prev" class="btn-outline">&larr; Anterior</button>
-          <button type="button" id="btn-next" class="btn-primary">Siguiente &rarr;</button>
-          <button type="submit" id="btn-submit" class="btn-primary" hidden>Enviar registro</button>
-        </div>
-      </div>
-    </form>
-  </main>
-
-  <!-- DERECHA: resumen en vivo -->
-  <aside class="side-right" id="side-right">
-    <div class="summary-card">
-      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 20v-1.6a3.6 3.6 0 0 0-3.6-3.6H7.1A3.6 3.6 0 0 0 3.5 18.4V20"/><circle cx="10" cy="7.6" r="3.6"/><path d="M20.5 20v-1.6a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.5 4.2a3.6 3.6 0 0 1 0 6.9"/></svg>Tu colaboración</div>
-      <div class="summary-empty" id="summary-empty">
-        <div class="summary-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M32 58V26" stroke="#58C45D" stroke-width="7" stroke-linecap="round"/><path d="M32 38c0-9 5-13 12-13 0 9-5 13-12 13Z" fill="#58C45D"/><path d="M32 44c0-9-5-14-13-14 0 9 5 14 13 14Z" fill="#429947"/><path d="M22 58h20" stroke="#33863a" stroke-width="5" stroke-linecap="round"/></svg></div>
-        <p>Aún no has agregado información del equipo.</p>
-        <p class="muted" style="font-size:12px;">A medida que avances verás aquí un resumen de tu registro.</p>
-      </div>
-      <dl class="summary-list" id="summary-list" hidden>
-        <div class="summary-row"><dt><svg viewBox="0 0 24 24" fill="none" stroke="#5B9BD5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg>Equipo</dt><dd id="sum-equipment">—</dd></div>
-        <div class="summary-row"><dt><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="7.5" width="9" height="9" rx="1.4"/><path d="M10 3.5v4M14 3.5v4M10 16.5v4M14 16.5v4M3.5 10h4M3.5 14h4M16.5 10h4M16.5 14h4"/></svg>Placa</dt><dd id="sum-board">—</dd></div>
-        <div class="summary-row"><dt><svg viewBox="0 0 24 24" fill="none" stroke="#E05C6E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10Z"/></svg>Estado</dt><dd id="sum-status">—</dd></div>
-        <div class="summary-row" id="sum-problems-row" hidden><dt><svg viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 21 20H3L12 4.5Z"/><path d="M12 10.5v4"/><path d="M12 17.4v.2"/></svg>Fallas</dt><dd id="sum-problems">—</dd></div>
-        <div class="summary-row"><dt><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg>Participación</dt><dd id="sum-participation">—</dd></div>
-        <div class="summary-row"><dt><svg viewBox="0 0 24 24" fill="none" stroke="#E05C6E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Ubicación</dt><dd id="sum-location">—</dd></div>
-      </dl>
     </div>
-  </aside>
 
-</div>
+    <aside class="brands" aria-labelledby="brands-title">
+      <h2 class="sec-title terra" id="brands-title">Fabricantes y marcas</h2>
+      <h3>Soy fabricante</h3>
+      <ul class="asks"><li>Compartir APIs, protocolos y datos técnicos de sus modelos más populares y nuevos, sobre todo multicolor y multicabezal.</li><li>Prestar una máquina para pruebas, aunque esté fallada, solo para probar y de regreso.</li></ul>
+      <h4>Lo que NOPAL ofrece como colaborador</h4>
+      <ul class="offers"><li><span class="round"><svg class="ic" aria-hidden="true"><use href="#i-integra"/></svg></span>Integración con tu marca en NOPAL</li><li><span class="round"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></span>Tu logo visible en NOPAL</li><li><span class="round"><svg class="ic" aria-hidden="true"><use href="#i-sync"/></svg></span>NOPAL siempre actualizado con tus actualizaciones y protocolos</li></ul>
+      <p class="notpay">La máquina prestada no es un pago; solo se utiliza para pruebas y se regresa.</p>
+      <p class="focus"><b>Primero los sistemas abiertos:</b> Klipper / Moonraker / Mainsail y kits DIY. Los sistemas cerrados quedan para después. Marcas que queremos sumar primero: Prusa, FlashForge y Voron.</p>
+      <a class="btn btn-terra block" href="#fabricantes">Quiero colaborar como fabricante <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </aside>
+  </div>
 
-<section class="why-section wrap">
-  <div class="eyebrow">¿Para qué usaremos tu información?</div>
-  <h2>Cada colaboración ayuda a que NOPAL sea compatible con más equipos</h2>
-  <div class="why-grid">
-    <div class="why-item">
-      <div class="wicon"><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7.5 15 3.5-4 3 2.5L20 7"/></svg></div>
-      <h3>Diagnóstico real</h3>
-      <p>Identificamos fallas reales en diferentes equipos.</p>
-    </div>
-    <div class="why-item">
-      <div class="wicon"><svg viewBox="0 0 24 24" fill="none" stroke="#E05C6E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5a2 2 0 1 1 4 0V6h3a1.5 1.5 0 0 1 1.5 1.5v3h1.5a2 2 0 1 1 0 4H18v3a1.5 1.5 0 0 1-1.5 1.5h-3V17a2 2 0 1 0-4 0v2H6.5A1.5 1.5 0 0 1 5 17.5v-3H3.5a2 2 0 1 1 0-4H5v-3A1.5 1.5 0 0 1 6.5 6h3V4.5Z"/></svg></div>
-      <h3>Compatibilidad</h3>
-      <p>Mejoramos compatibilidad con más placas y máquinas.</p>
-    </div>
-    <div class="why-item">
-      <div class="wicon"><svg viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="12" rx="2"/><path d="m9.5 9 2.5 2.5L9.5 14"/><path d="M13.5 14h3"/></svg></div>
-      <h3>Desarrollo y pruebas</h3>
-      <p>Probamos nuevas funciones en entornos reales.</p>
-    </div>
-    <div class="why-item">
-      <div class="wicon"><svg viewBox="0 0 24 24" fill="none" stroke="#5B9BD5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2.5 2.5 0 0 1 2 1 2.5 2.5 0 0 1 2-1h4.5A1.5 1.5 0 0 1 20 5.5V17a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 0 0-2 1.5 2 2 0 0 0-2-1.5H5.5A1.5 1.5 0 0 1 4 17V5.5Z"/><path d="M12 5v14.5"/></svg></div>
-      <h3>Documentación</h3>
-      <p>Creamos guías y soluciones para la comunidad.</p>
-    </div>
-    <div class="why-item">
-      <div class="wicon"><svg viewBox="0 0 24 24" fill="none" stroke="#84D089" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 20v-1.6a3.6 3.6 0 0 0-3.6-3.6H7.1A3.6 3.6 0 0 0 3.5 18.4V20"/><circle cx="10" cy="7.6" r="3.6"/><path d="M20.5 20v-1.6a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.5 4.2a3.6 3.6 0 0 1 0 6.9"/></svg></div>
-      <h3>Comunidad fuerte</h3>
-      <p>Juntos hacemos crecer el ecosistema NOPAL.</p>
-    </div>
+  <div class="strip">
+    <h2>Lo que ofrece NOPAL</h2>
+    <ul><li><svg class="ic" aria-hidden="true"><use href="#i-codigo"/></svg><span>Código abierto y transparente</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-comunidad"/></svg><span>Comunidad activa y colaborativa</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-equipos"/></svg><span>Compatible con múltiples equipos</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-docs"/></svg><span>Documentación clara y en constante mejora</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-privacidad"/></svg><span>Privacidad y control de tus datos</span></li></ul>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <div class="flinks">
-      <a href="../index.html">Inicio</a>
-      <a href="https://github.com/charlymigenes-ux/nopal" target="_blank" rel="noopener">GitHub</a>
-      <a href="../manual/NOPAL_Manual_Usuario.pdf" target="_blank">Manual PDF</a>
-    </div>
-    <div>¿Dudas? Escríbenos en cualquiera de nuestras redes o en la comunidad.</div>
-    <div class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="#9ba89c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>Tu información está protegida y solo será usada para fines de colaboración con NOPAL.</div>
+<!-- PANTALLA 2: fabricantes y marcas -->
+<section class="screen s-maker" data-screen="fabricantes" hidden>
+  <div class="titles">
+    <a class="backlink" href="#inicio">&larr; Volver a Colabora</a>
+    <h1 tabindex="-1">Fabricantes y marcas</h1>
+    <p class="subtitle">Quiero colaborar como fabricante</p>
   </div>
+  <div class="maker-grid">
+    <div class="card">
+      <form id="form-maker" data-kind="maker" novalidate>
+        <div class="row"><div class="field "><label for="m-company">Nombre de la empresa o marca <span class="req" aria-hidden="true">*</span></label><input id="m-company" name="company" type="text" maxlength="200" required autocomplete="organization"></div><div class="field "><label for="m-contact">Nombre de contacto <span class="req" aria-hidden="true">*</span></label><input id="m-contact" name="name" type="text" maxlength="200" required autocomplete="name"></div></div>
+        <div class="field "><label for="m-email">Correo electrónico <span class="req" aria-hidden="true">*</span></label><input id="m-email" name="email" type="email" maxlength="320" required autocomplete="email"></div>
+        <div class="row grow"><div class="field "><label for="m-models">Modelos que quieres integrar en NOPAL, los más populares o los más nuevos <span class="req" aria-hidden="true">*</span></label><textarea id="m-models" name="models" maxlength="4000" rows="2" required></textarea></div><div class="field "><label for="m-data">¿Qué datos técnicos puedes compartir? APIs, protocolos, manuales <span class="hint">opcional</span></label><textarea id="m-data" name="techData" maxlength="4000" rows="2"></textarea></div></div>
+        <fieldset class="lend"><legend>¿Puedes prestar una máquina para pruebas?</legend><label><input type="checkbox" name="lend" value="si"><span>Sí, aunque esté fallada, solo para probar y de regreso</span></label></fieldset>
+        <div class="field grow"><label for="m-comments">Comentarios <span class="hint">opcional</span></label><textarea id="m-comments" name="comments" maxlength="4000" rows="2"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="m-hp">No llenes este campo</label><input id="m-hp" name="nopal_hp" type="text" tabindex="-1" autocomplete="off"></div>
+<label class="consent"><input type="checkbox" name="consent" required><span>Acepto que el equipo de NOPAL me contacte respecto a esta colaboración. <span class="req" aria-hidden="true">*</span></span></label>
+<p class="form-error" role="alert" hidden></p>
+<div class="send-row">
+  <button type="submit" class="btn btn-terra">Enviar colaboración</button>
+  <p class="dest">Tu envío se registra en el servidor del proyecto NOPAL o, si no está disponible, en su base de respaldo (Supabase). No se publica. El servidor del proyecto guarda también la dirección IP para evitar abusos.</p>
+</div>
+      </form>
+      <div class="done" hidden tabindex="-1">
+  <span class="round big"><svg class="ic" aria-hidden="true"><use href="#i-privacidad"/></svg></span>
+  <h2>¡Gracias! Tu colaboración quedó registrada.</h2><p>Usaremos el correo que indicaste para contactarte.</p>
+  <div><button type="button" class="btn btn-green" data-again>Enviar otra</button> <a class="btn btn-line" href="#inicio">Volver a Colabora</a></div>
+</div>
+    </div>
+    <aside class="offer-panel">
+      <div class="offer-copy">
+        <h2>Lo que NOPAL te ofrece como colaborador</h2>
+        <ul class="offers"><li><span class="round"><svg class="ic" aria-hidden="true"><use href="#i-integra"/></svg></span>Integración con tu marca en NOPAL</li><li><span class="round"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></span>Tu logo visible en NOPAL</li><li><span class="round"><svg class="ic" aria-hidden="true"><use href="#i-sync"/></svg></span>NOPAL siempre actualizado con tus actualizaciones y protocolos</li></ul>
+        <p class="notpay">La máquina prestada no es un pago; solo se utiliza para pruebas y se regresa.</p>
+        <p class="focus"><b>Primero los sistemas abiertos:</b> Klipper / Moonraker / Mainsail y kits DIY. Los sistemas cerrados quedan para después. Marcas que queremos sumar primero: Prusa, FlashForge y Voron.</p>
+      </div>
+      <div class="offer-photos"><figure class="photo "><img src="img/impresora-voron.webp" alt="Impresora 3D Voron" decoding="async"></figure><figure class="photo "><img src="img/laser.webp" alt="Cortadora láser" decoding="async"></figure><figure class="photo "><img src="img/electronica.webp" alt="Electrónica de una impresora 3D" decoding="async"></figure></div>
+    </aside>
+  </div>
+</section>
+
+<!-- PANTALLA 3: personas y talleres -->
+<section class="screen s-people" data-screen="personas" hidden>
+  <div class="titles">
+    <a class="backlink" href="#inicio">&larr; Volver a Colabora</a>
+    <h1 tabindex="-1">Personas y talleres</h1>
+    <p class="subtitle">¿Cómo quieres colaborar?</p>
+  </div>
+  <div class="people-grid">
+    <fieldset class="pick" id="pick">
+      <legend>Elige una o varias <span class="req" aria-hidden="true">*</span></legend>
+      <div class="opt-list">
+<label class="opt">
+  <input type="checkbox" value="tester" data-collab="form">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-tester"/></svg></span>
+  <span class="opt-txt"><b>Quiero ser tester</b><span>Probar hardware con NOPAL y reportar resultados.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="fallas" data-collab="form">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-fallas"/></svg></span>
+  <span class="opt-txt"><b>Tengo un equipo con fallas</b><span>Tengo una máquina o placa con una falla parcial o total.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="donar" data-collab="form">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-donar"/></svg></span>
+  <span class="opt-txt"><b>Quiero donar una placa/equipo</b><span>Puedo proporcionar hardware al proyecto para pruebas.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="prestar" data-collab="form">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-prestar"/></svg></span>
+  <span class="opt-txt"><b>Puedo prestar equipo para pruebas</b><span>Puedo prestar temporalmente una máquina o placa.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="vender" data-collab="form">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-vender"/></svg></span>
+  <span class="opt-txt"><b>Tengo hardware para vender</b><span>Tengo una máquina o placa que podría ser útil para el proyecto.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="remoto" data-collab="form">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-remoto"/></svg></span>
+  <span class="opt-txt"><b>Puedo hacer pruebas remotamente</b><span>Puedo realizar pruebas directamente en mi propio taller.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="tecnico" data-collab="form">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-tecnico"/></svg></span>
+  <span class="opt-txt"><b>Quiero colaborar técnicamente</b><span>Puedo ayudar con electrónica, programación, documentación, traducción, diagnóstico o pruebas.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+<label class="opt">
+  <input type="checkbox" value="info" data-collab="form">
+  <span class="opt-ic"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span>
+  <span class="opt-txt"><b>Solo quiero compartir información</b><span>Quiero registrar información sobre mi máquina o placa sin otro compromiso.</span></span>
+  <span class="opt-check" aria-hidden="true"></span>
+</label>
+      </div>
+    </fieldset>
+    <div class="card">
+      <form id="form-people" data-kind="people" novalidate>
+        <div class="row"><div class="field "><label for="p-name">Tu nombre <span class="req" aria-hidden="true">*</span></label><input id="p-name" name="name" type="text" maxlength="200" required autocomplete="name"></div><div class="field "><label for="p-email">Correo electrónico <span class="req" aria-hidden="true">*</span></label><input id="p-email" name="email" type="email" maxlength="320" required autocomplete="email"></div></div>
+        <div class="field "><label for="p-machine">¿Qué máquina o placa tienes? Marca y modelo <span class="hint">opcional</span></label><input id="p-machine" name="machine" type="text" maxlength="200" ></div>
+        <div class="field grow"><label for="p-help">Describe tu forma de ayudar o la falla, si aplica <span class="hint">opcional</span></label><textarea id="p-help" name="help" maxlength="4000" rows="2"></textarea></div>
+        <div class="field grow"><label for="p-comments">Comentarios <span class="hint">opcional</span></label><textarea id="p-comments" name="comments" maxlength="4000" rows="2"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="p-hp">No llenes este campo</label><input id="p-hp" name="nopal_hp" type="text" tabindex="-1" autocomplete="off"></div>
+<label class="consent"><input type="checkbox" name="consent" required><span>Acepto que el equipo de NOPAL me contacte respecto a esta colaboración. <span class="req" aria-hidden="true">*</span></span></label>
+<p class="form-error" role="alert" hidden></p>
+<div class="send-row">
+  <button type="submit" class="btn btn-green">Enviar mi colaboración</button>
+  <p class="dest">Tu envío se registra en el servidor del proyecto NOPAL o, si no está disponible, en su base de respaldo (Supabase). No se publica. El servidor del proyecto guarda también la dirección IP para evitar abusos.</p>
+</div>
+      </form>
+      <div class="done" hidden tabindex="-1">
+  <span class="round big"><svg class="ic" aria-hidden="true"><use href="#i-privacidad"/></svg></span>
+  <h2>¡Gracias! Tu colaboración quedó registrada.</h2><p>Usaremos el correo que indicaste para contactarte.</p>
+  <div><button type="button" class="btn btn-green" data-again>Enviar otra</button> <a class="btn btn-line" href="#inicio">Volver a Colabora</a></div>
+</div>
+    </div>
+    <div class="side-photos"><figure class="photo "><img src="img/cnc.webp" alt="Router CNC de taller" decoding="async"></figure><figure class="photo "><img src="img/impresora-voron.webp" alt="Impresora 3D Voron" decoding="async"></figure><figure class="photo "><img src="img/electronica.webp" alt="Electrónica de una impresora 3D" decoding="async"></figure></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span>Tu información solo se usa para fines de colaboración con NOPAL.</span>
+  <details><summary>Créditos de las fotos</summary><p><a href="https://commons.wikimedia.org/wiki/File:Voron_3D_printer_02.jpg" target="_blank" rel="noopener">Impresora 3D Voron</a>: disinterpreter (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Library_laser_cutter.jpg" target="_blank" rel="noopener">Cortadora láser</a>: Mbrickn (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:CNC_router_in_workshop.jpg" target="_blank" rel="noopener">Router CNC de taller</a>: matthew venn (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Electronics_of_3D_Printer_(Grey).jpg" target="_blank" rel="noopener">Electrónica de una impresora 3D</a>: disinterpreter (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>). Vía Wikimedia Commons, redimensionadas y recortadas.</p></details>
 </footer>
 
-<div class="toast" id="toast"></div>
-
-<script src="colabora.js"></script>
+<script src="colabora.js?v=3"></script>
 </body>
 </html>
