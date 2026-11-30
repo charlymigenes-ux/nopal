@@ -3,668 +3,303 @@
 
   /* ==================================================
      IDIOMA
-     Se decide con el atributo lang del <html>: la version en espanol
-     vive en /colabora/ y la inglesa en /colabora/en/. Ambas comparten
-     este mismo archivo; aqui solo cambia el TEXTO, nunca la logica.
+     Se decide con el atributo lang del <html>: /colabora/ (es) y
+     /colabora/en/ (en) comparten este archivo.
      ================================================== */
   const LANG = (document.documentElement.lang || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es";
 
-  const I18N = {
+  const T = {
     es: {
-      errStep2Type: "Selecciona el tipo de equipo para continuar.",
-      errStep2Brand: "Indica la marca del equipo para continuar.",
-      errStep2Model: "Indica el modelo o un nombre/descripci\u00f3n del equipo para continuar.",
-      confirmClear: "\u00bfBorrar todo el progreso del formulario?",
-      toastCleared: "Formulario borrado.",
-      toastDemo: "Modo demo: revisa la consola del navegador.",
-      toastSent: "\u00a1Registro enviado! Gracias por colaborar.",
-      demoNotice: "<b>MODO DEMO:</b> este formulario todav\u00eda no est\u00e1 conectado a ning\u00fan servidor. " +
-        "Tu registro <b>no fue enviado</b>. Se gener\u00f3 el objeto completo y puedes verlo abierto en la consola del navegador (F12).",
-      errorLabel: "Error",
-      errCompress: "No se pudo comprimir la imagen.",
-      errRead: "No se pudo leer la imagen.",
-      errUpload: "No se pudo subir la foto",
-      errSubmit: "No se pudo enviar el registro",
-      labels: {
-        equipmentType: {
-          impresora3d: "Impresora 3D", laser: "L\u00e1ser", cnc: "CNC / Router",
-          placa: "Placa electr\u00f3nica", "esp-arduino": "ESP32 / ESP8266 / Arduino",
-          accesorio: "Accesorio", otro: "Otro"
-        },
-        status: {
-          funciona: "\ud83d\udfe2 Funciona correctamente", parcial: "\ud83d\udfe1 Funciona parcialmente",
-          falla: "\ud83d\udd34 Tiene una falla", "no-enciende": "\u26ab No enciende",
-          reemplazada: "\ud83d\udd35 Fue reemplazada pero la conservo", "no-seguro": "\u2753 No estoy seguro"
-        },
-        problems: {
-          usb: "USB", drivers: "Drivers", motores: "Motores", temperaturas: "Temperaturas",
-          calentadores: "Calentadores", pantalla: "Pantalla", wifi: "Wi-Fi", ethernet: "Ethernet",
-          firmware: "Firmware", arranque: "Arranque", alimentacion: "Alimentaci\u00f3n",
-          comunicacion: "Comunicaci\u00f3n", sensores: "Sensores", conectores: "Conectores",
-          "da\u00f1o-fisico": "Da\u00f1o f\u00edsico", otro: "Otro"
-        },
-        participation: {
-          tester: "\ud83e\uddea Tester", fallas: "\u26a0\ufe0f Reporta falla", donar: "\u2764\ufe0f Donaci\u00f3n",
-          prestar: "\ud83e\udd1d Pr\u00e9stamo", vender: "\ud83c\udff7\ufe0f Venta", remoto: "\ud83d\udcbb Pruebas remotas",
-          tecnico: "\ud83d\udee0\ufe0f T\u00e9cnico", info: "\u2139\ufe0f Solo informaci\u00f3n"
-        }
-      }
+      one: "1 opción elegida", many: "{n} opciones elegidas",
+      required: "Revisa los campos marcados con * antes de enviar.",
+      badEmail: "Escribe un correo electrónico válido.",
+      needOption: "Elige al menos una forma de colaborar.",
+      needConsent: "Para enviar necesitamos que aceptes que te contactemos.",
+      sending: "Enviando…",
+      tooMany: "Se recibieron demasiados envíos seguidos. Espera unos minutos e inténtalo de nuevo.",
+      failed: "No pudimos enviar tu colaboración. Lo que escribiste sigue aquí: inténtalo de nuevo en unos minutos o ",
+      failedLink: "avísanos en GitHub (es un espacio público: no pongas ahí tus datos de contacto)",
+      title: { inicio: "Colabora — NOPAL", fabricantes: "Fabricantes y marcas — NOPAL", personas: "Personas y talleres — NOPAL" }
     },
     en: {
-      errStep2Type: "Select the equipment type to continue.",
-      errStep2Brand: "Enter the equipment brand to continue.",
-      errStep2Model: "Enter the model or a custom name/description to continue.",
-      confirmClear: "Clear all form progress?",
-      toastCleared: "Form cleared.",
-      toastDemo: "Demo mode: check the browser console.",
-      toastSent: "Registration sent. Thanks for collaborating!",
-      demoNotice: "<b>DEMO MODE:</b> this form is not connected to a server yet. " +
-        "Your registration <b>was not sent</b>. The full object was generated and you can inspect it in the browser console (F12).",
-      errorLabel: "Error",
-      errCompress: "Could not compress the image.",
-      errRead: "Could not read the image.",
-      errUpload: "Could not upload the photo",
-      errSubmit: "Could not send the registration",
-      labels: {
-        equipmentType: {
-          impresora3d: "3D printer", laser: "Laser", cnc: "CNC / Router",
-          placa: "Control board", "esp-arduino": "ESP32 / ESP8266 / Arduino",
-          accesorio: "Accessory", otro: "Other"
-        },
-        status: {
-          funciona: "\ud83d\udfe2 Works correctly", parcial: "\ud83d\udfe1 Partially working",
-          falla: "\ud83d\udd34 Has a fault", "no-enciende": "\u26ab Won\u2019t power on",
-          reemplazada: "\ud83d\udd35 Replaced, but I still have it", "no-seguro": "\u2753 Not sure"
-        },
-        problems: {
-          usb: "USB", drivers: "Drivers", motores: "Motors", temperaturas: "Temperatures",
-          calentadores: "Heaters", pantalla: "Display", wifi: "Wi-Fi", ethernet: "Ethernet",
-          firmware: "Firmware", arranque: "Boot", alimentacion: "Power",
-          comunicacion: "Communication", sensores: "Sensors", conectores: "Connectors",
-          "da\u00f1o-fisico": "Physical damage", otro: "Other"
-        },
-        participation: {
-          tester: "\ud83e\uddea Tester", fallas: "\u26a0\ufe0f Reports a fault", donar: "\u2764\ufe0f Donation",
-          prestar: "\ud83e\udd1d Loan", vender: "\ud83c\udff7\ufe0f Sale", remoto: "\ud83d\udcbb Remote testing",
-          tecnico: "\ud83d\udee0\ufe0f Technical", info: "\u2139\ufe0f Info only"
-        }
-      }
+      one: "1 option selected", many: "{n} options selected",
+      required: "Check the fields marked with * before sending.",
+      badEmail: "Enter a valid email address.",
+      needOption: "Choose at least one way to collaborate.",
+      needConsent: "To send this we need your permission to contact you.",
+      sending: "Sending…",
+      tooMany: "Too many submissions in a row. Wait a few minutes and try again.",
+      failed: "We could not send your collaboration. What you typed is still here: try again in a few minutes or ",
+      failedLink: "let us know on GitHub (it is public: do not post your contact details there)",
+      title: { inicio: "Collaborate — NOPAL", fabricantes: "Manufacturers and brands — NOPAL", personas: "Makers and workshops — NOPAL" }
     }
-  };
-  const T = I18N[LANG];
+  }[LANG];
 
   /* ==================================================
-     CONFIGURACIÓN DE ENVÍO
-     GitHub Pages es estático: sin backend propio. El formulario
-     inserta directo contra la API REST de Supabase (proyecto "NOPAL Colab")
-     usando la clave publishable — segura para el cliente porque el acceso
-     real lo controla RLS (la tabla solo permite INSERT, nunca SELECT, desde
-     el navegador). Si FORM_CONFIG.endpoint queda vacío, se activa el
-     MODO DEMO (no se envía nada a ningún servidor).
+     DESTINO DE LOS ENVÍOS
+     1) Servidor del proyecto (Tailscale Funnel).
+     2) Respaldo: Supabase, proyecto "NOPAL Colab". La clave publishable es
+        segura en el cliente: RLS solo permite INSERT con consent = true.
+     Ambos reciben el mismo JSON, con las columnas de public.collaborations.
      ================================================== */
-  const FORM_CONFIG = {
-    endpoint: "https://vphmstxbejjcnwltrffa.supabase.co/rest/v1/collaborations",
-    method: "POST",
-    apiKey: "sb_publishable_kDfqzwYTK5dCf5wmVI5oOw_2g6Ip5X2"
-  };
-  const STORAGE_ENDPOINT = "https://vphmstxbejjcnwltrffa.supabase.co/storage/v1/object";
-  const STORAGE_BUCKET = "collaboration-photos";
+  const PRIMARY_ENDPOINT = "https://klippers.tail3e0a7c.ts.net/registros";
+  const BACKUP_ENDPOINT = "https://vphmstxbejjcnwltrffa.supabase.co/rest/v1/collaborations";
+  const BACKUP_KEY = "sb_publishable_kDfqzwYTK5dCf5wmVI5oOw_2g6Ip5X2";
+  const TIMEOUT_MS = 8000;
+  const ISSUES_URL = "https://github.com/charlymigenes-ux/nopal/issues/new/choose";
+  // La columna location_country es obligatoria y estos formularios no piden país.
+  const NO_COUNTRY = "No indicado";
 
-  /* Redimensiona a un máximo de 1600px de lado y comprime a JPEG ~80% —
-     una foto de celular de varios MB queda en unos cientos de KB. */
-  function compressImage(file, maxDim, quality) {
-    return new Promise((resolve, reject) => {
-      const url = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => {
-        let { width, height } = img;
-        if (width > maxDim || height > maxDim) {
-          if (width > height) { height = Math.round(height * maxDim / width); width = maxDim; }
-          else { width = Math.round(width * maxDim / height); height = maxDim; }
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-        canvas.toBlob(blob => {
-          URL.revokeObjectURL(url);
-          if (blob) resolve(blob); else reject(new Error(T.errCompress));
-        }, "image/jpeg", quality);
-      };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(T.errRead)); };
-      img.src = url;
-    });
+  async function post(url, headers, row) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    try {
+      return await fetch(url, {
+        method: "POST",
+        headers: Object.assign({ "Content-Type": "application/json" }, headers),
+        body: JSON.stringify(row),
+        signal: ctrl.signal
+      });
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
-  async function uploadPhoto(file, path) {
-    const blob = await compressImage(file, 1600, 0.8);
-    const res = await fetch(STORAGE_ENDPOINT + "/" + STORAGE_BUCKET + "/" + path, {
-      method: "POST",
-      headers: {
-        "apikey": FORM_CONFIG.apiKey,
-        "Authorization": "Bearer " + FORM_CONFIG.apiKey,
-        "Content-Type": "image/jpeg"
-      },
-      body: blob
-    });
-    if (!res.ok) throw new Error(T.errUpload + " (" + res.status + ").");
-    return path;
+  function httpError(status) {
+    const err = new Error("HTTP " + status);
+    err.status = status;
+    return err;
   }
 
+  async function send(row) {
+    let res = null;
+    try { res = await post(PRIMARY_ENDPOINT, {}, row); } catch (e) { /* sin conexión o tardó demasiado */ }
+    // 409: ese id ya quedó guardado en un intento anterior.
+    if (res && (res.ok || res.status === 409)) return;
+    // Un rechazo deliberado del servidor no se salta usando el respaldo.
+    if (res && res.status < 500 && res.status !== 404) throw httpError(res.status);
+
+    const backup = await post(BACKUP_ENDPOINT, {
+      "apikey": BACKUP_KEY,
+      "Authorization": "Bearer " + BACKUP_KEY,
+      "Prefer": "return=minimal"
+    }, row);
+    if (!backup.ok && backup.status !== 409) throw httpError(backup.status);
+  }
+
+  /* El id debe ser un UUID válido: la columna de Supabase es de tipo uuid. */
   function newId() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    return Date.now().toString(16) + Math.random().toString(16).slice(2);
+    const b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    const h = Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+    return [h.slice(0, 8), h.slice(8, 12), h.slice(12, 16), h.slice(16, 20), h.slice(20)].join("-");
   }
 
-  /* Traduce el estado anidado del wizard a las columnas planas de
-     public.collaborations (ver migración create_collaborations). */
-  function toSupabaseRow(data) {
-    return {
-      collaboration_types: data.collaborationTypes,
-      equipment_type: data.equipment.type || null,
-      equipment_brand: data.equipment.brand || null,
-      equipment_model: data.equipment.model || null,
-      equipment_custom_name: data.equipment.customName || null,
-      equipment_board_manufacturer: data.equipment.boardManufacturer || null,
-      equipment_board_model: data.equipment.boardModel || null,
-      equipment_quantity: data.equipment.quantity || 1,
-      condition_status: data.condition.status || null,
-      condition_problems: data.condition.problems,
-      condition_description: data.condition.description || null,
-      availability_options: data.availability.options,
-      availability_shipping: data.availability.shipping || null,
-      availability_asking_price: data.availability.askingPrice === "" ? null : data.availability.askingPrice,
-      availability_currency: data.availability.currency || null,
-      availability_negotiable: data.availability.negotiable === "si" ? true : data.availability.negotiable === "no" ? false : null,
-      technical_firmware: data.technical.firmware || null,
-      technical_connections: data.technical.connections,
-      technical_operating_system: data.technical.operatingSystem || null,
-      technical_experience_level: data.technical.experienceLevel || null,
-      technical_notes: data.technical.notes || null,
-      contact_name: data.contact.name.trim(),
-      contact_email: data.contact.email.trim(),
-      contact_facebook: data.contact.facebook || null,
-      contact_discord: data.contact.discord || null,
-      contact_github: data.contact.github || null,
-      contact_telegram: data.contact.telegram || null,
-      contact_whatsapp: data.contact.whatsapp || null,
-      contact_other: data.contact.other || null,
-      location_country: data.location.country.trim(),
-      location_state: data.location.state || null,
-      location_city: data.location.city || null,
-      consent: data.consent
+  function buildRow(kind, v, types) {
+    const clean = k => (v[k] || "").trim() || null;
+    const row = {
+      contact_name: (v.name || "").trim(),
+      contact_email: (v.email || "").trim(),
+      location_country: NO_COUNTRY,
+      consent: v.consent === true
     };
-  }
-
-  async function submitCollaboration(data, photoFiles) {
-    const row = toSupabaseRow(data);
-
-    if (!FORM_CONFIG.endpoint) {
-      console.log("[NOPAL Colabora] MODO DEMO — no hay backend configurado. Payload que se enviaría (las fotos no se suben en modo demo):");
-      console.log(row);
-      return { demo: true };
-    }
-
-    const id = newId();
-    row.id = id;
-
-    if (photoFiles && photoFiles.equipment) {
-      try {
-        row.photo_equipment_path = await uploadPhoto(photoFiles.equipment, id + "/equipment.jpg");
-      } catch (e) {
-        console.warn("[NOPAL Colabora] No se pudo subir la foto del equipo:", e.message);
-      }
-    }
-    if (photoFiles && photoFiles.board) {
-      try {
-        row.photo_board_path = await uploadPhoto(photoFiles.board, id + "/board.jpg");
-      } catch (e) {
-        console.warn("[NOPAL Colabora] No se pudo subir la foto de la placa:", e.message);
-      }
-    }
-
-    const res = await fetch(FORM_CONFIG.endpoint, {
-      method: FORM_CONFIG.method,
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": FORM_CONFIG.apiKey,
-        "Authorization": "Bearer " + FORM_CONFIG.apiKey,
-        "Prefer": "return=minimal"
-      },
-      body: JSON.stringify(row)
-    });
-
-    if (!res.ok) {
-      const detail = await res.text().catch(() => "");
-      throw new Error(T.errSubmit + " (" + res.status + ") " + detail);
-    }
-    return { demo: false };
-  }
-
-  /* ==================================================
-     ESTADO
-     ================================================== */
-  const STORAGE_KEY = "nopal_colabora_v1";
-
-  function emptyState() {
-    return {
-      collaborationTypes: [],
-      equipment: {
-        type: "", brand: "", model: "", customName: "",
-        boardManufacturer: "", boardModel: "", quantity: 1
-      },
-      condition: { status: "", problems: [], description: "" },
-      availability: {
-        options: [], shipping: "", askingPrice: "", currency: "", negotiable: null
-      },
-      technical: {
-        firmware: "", connections: [], operatingSystem: "", experienceLevel: "", notes: ""
-      },
-      location: { country: "", state: "", city: "" },
-      contact: {
-        name: "", email: "", facebook: "", discord: "", github: "",
-        telegram: "", whatsapp: "", other: ""
-      },
-      consent: false
-    };
-  }
-
-  let state = emptyState();
-  let currentStep = 1;
-  const TOTAL_STEPS = 5;
-
-  // Fotos en memoria — NUNCA en localStorage. Se comprimen y suben a Supabase Storage recién al enviar.
-  const photos = { equipment: null, board: null };
-
-  /* ==================================================
-     PERSISTENCIA LOCAL (sin fotos, sin credenciales)
-     ================================================== */
-  function saveLocal() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, currentStep }));
-    } catch (e) { /* almacenamiento no disponible, se ignora */ }
-  }
-
-  function loadLocal() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.state) {
-        state = Object.assign(emptyState(), parsed.state);
-        currentStep = parsed.currentStep || 1;
-      }
-    } catch (e) { /* datos corruptos, se ignora y se arranca limpio */ }
-  }
-
-  function clearLocal() {
-    localStorage.removeItem(STORAGE_KEY);
-    state = emptyState();
-    currentStep = 1;
-    photos.equipment = null;
-    photos.board = null;
-    ["dz-equipment-preview", "dz-board-preview"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.innerHTML = "";
-    });
-    document.getElementById("collab-form").reset();
-    document.getElementById("f-quantity").value = 1;
-    applyStateToForm();
-    goToStep(1);
-    updateSummary();
-    showToast(T.toastCleared);
-  }
-
-  /* ==================================================
-     HELPERS DE PATH (equipment.type -> state.equipment.type)
-     ================================================== */
-  function getPath(obj, path) {
-    return path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
-  }
-  function setPath(obj, path, value) {
-    const keys = path.split(".");
-    let o = obj;
-    for (let i = 0; i < keys.length - 1; i++) o = o[keys[i]];
-    o[keys[keys.length - 1]] = value;
-  }
-
-  const form = document.getElementById("collab-form");
-
-  function applyStateToForm() {
-    form.querySelectorAll("[name]").forEach(el => {
-      const name = el.name;
-      const value = getPath(state, name);
-      if (el.type === "checkbox") {
-        if (name === "consent") {
-          el.checked = !!state.consent;
-        } else {
-          const arr = Array.isArray(value) ? value : [];
-          el.checked = arr.indexOf(el.value) !== -1;
-        }
-      } else if (el.type === "radio") {
-        el.checked = value === el.value;
-      } else if (value !== undefined && value !== null) {
-        el.value = value;
-      }
-    });
-  }
-
-  function readFieldToState(el) {
-    const name = el.name;
-    if (!name) return;
-    if (name === "consent") {
-      state.consent = el.checked;
-      return;
-    }
-    if (el.type === "checkbox") {
-      const arr = Array.isArray(getPath(state, name)) ? getPath(state, name).slice() : [];
-      const idx = arr.indexOf(el.value);
-      if (el.checked && idx === -1) arr.push(el.value);
-      if (!el.checked && idx !== -1) arr.splice(idx, 1);
-      setPath(state, name, arr);
-    } else if (el.type === "radio") {
-      if (el.checked) setPath(state, name, el.value);
-    } else if (el.type === "number") {
-      setPath(state, name, el.value === "" ? "" : Number(el.value));
-    } else {
-      setPath(state, name, el.value);
-    }
-  }
-
-  form.addEventListener("input", handleFieldChange);
-  form.addEventListener("change", handleFieldChange);
-
-  function handleFieldChange(e) {
-    const el = e.target;
-    if (!el.name) return;
-    readFieldToState(el);
-    refreshConditionalBlocks();
-    updateSummary();
-    saveLocal();
-  }
-
-  /* ==================================================
-     BLOQUES CONDICIONALES
-     ================================================== */
-  function refreshConditionalBlocks() {
-    const showProblems = ["parcial", "falla", "no-enciende"].indexOf(state.condition.status) !== -1;
-    document.getElementById("problems-block").hidden = !showProblems;
-
-    const showSell = state.availability.options.indexOf("vender") !== -1;
-    document.getElementById("sell-block").hidden = !showSell;
-
-    const needsShipping = ["prestar-equipo", "prestar-placa", "donar", "enviar"].some(
-      v => state.availability.options.indexOf(v) !== -1
-    );
-    document.getElementById("shipping-block").hidden = !needsShipping;
-  }
-
-  /* ==================================================
-     NAVEGACIÓN DE PASOS
-     ================================================== */
-  const stepPanels = document.querySelectorAll(".step-panel");
-  const stepNavItems = document.querySelectorAll(".step-item");
-  const btnPrev = document.getElementById("btn-prev");
-  const btnNext = document.getElementById("btn-next");
-  const btnSubmit = document.getElementById("btn-submit");
-
-  function validateStep(step) {
-    if (step === 1) {
-      const ok = state.collaborationTypes.length > 0;
-      toggleError("err-step1", !ok);
-      return ok;
-    }
-    if (step === 2) {
-      const hasType = !!state.equipment.type;
-      const hasBrand = state.equipment.brand.trim().length > 0;
-      const hasModelOrName = state.equipment.model.trim().length > 0 || state.equipment.customName.trim().length > 0;
-      const ok = hasType && hasBrand && hasModelOrName;
-      let msg = "";
-      if (!hasType) msg = T.errStep2Type;
-      else if (!hasBrand) msg = T.errStep2Brand;
-      else if (!hasModelOrName) msg = T.errStep2Model;
-      const errEl = document.getElementById("err-step2");
-      if (errEl) errEl.textContent = msg;
-      toggleError("err-step2", !ok);
-      return ok;
-    }
-    if (step === 3) {
-      const ok = !!state.condition.status;
-      toggleError("err-step3", !ok);
-      return ok;
-    }
-    if (step === 4) {
-      const ok = state.availability.options.length > 0;
-      toggleError("err-step4", !ok);
-      return ok;
-    }
-    if (step === 5) {
-      const nameOk = state.contact.name.trim().length > 0;
-      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.contact.email.trim());
-      const countryOk = state.location.country.trim().length > 0;
-      toggleError("err-step5", !(nameOk && emailOk && countryOk));
-      toggleError("err-consent", !state.consent);
-      return nameOk && emailOk && countryOk && state.consent;
-    }
-    return true;
-  }
-
-  function toggleError(id, show) {
-    const el = document.getElementById(id);
-    if (el) el.hidden = !show;
-  }
-
-  function goToStep(step) {
-    step = Math.min(Math.max(step, 1), TOTAL_STEPS);
-    currentStep = step;
-
-    stepPanels.forEach(panel => {
-      panel.hidden = Number(panel.dataset.step) !== step;
-    });
-
-    stepNavItems.forEach(item => {
-      const n = Number(item.dataset.step);
-      item.classList.toggle("active", n === step);
-      item.classList.toggle("done", n < step);
-    });
-
-    btnPrev.disabled = step === 1;
-    const isLast = step === TOTAL_STEPS;
-    btnNext.hidden = isLast;
-    btnSubmit.hidden = !isLast;
-
-    document.getElementById("mobile-step-current").textContent = step;
-    document.getElementById("mobile-progress-fill").style.width = (step / TOTAL_STEPS * 100) + "%";
-
-    if (step === TOTAL_STEPS) {
-      document.getElementById("side-right").classList.add("expanded");
-    }
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  btnNext.addEventListener("click", () => {
-    if (validateStep(currentStep)) {
-      saveLocal();
-      goToStep(currentStep + 1);
-    }
-  });
-  btnPrev.addEventListener("click", () => goToStep(currentStep - 1));
-
-  stepNavItems.forEach(item => {
-    item.addEventListener("click", () => {
-      const target = Number(item.dataset.step);
-      if (target <= currentStep) { goToStep(target); return; }
-      // avanzar saltando pasos: valida cada paso intermedio
-      for (let s = currentStep; s < target; s++) {
-        if (!validateStep(s)) { goToStep(s); return; }
-      }
-      goToStep(target);
-    });
-  });
-
-  document.getElementById("btn-clear").addEventListener("click", () => {
-    if (confirm(T.confirmClear)) clearLocal();
-  });
-
-  /* ==================================================
-     RESUMEN EN VIVO
-     ================================================== */
-  const LABELS = T.labels;
-
-  function updateSummary() {
-    const hasAny = state.collaborationTypes.length || state.equipment.type ||
-      state.condition.status || state.equipment.customName;
-
-    document.getElementById("summary-empty").hidden = !!hasAny;
-    document.getElementById("summary-list").hidden = !hasAny;
-    if (!hasAny) return;
-
-    const typeLabel = LABELS.equipmentType[state.equipment.type] || "—";
-    const equipName = state.equipment.customName || state.equipment.model || "";
-    document.getElementById("sum-equipment").textContent =
-      equipName ? typeLabel + " — " + equipName : typeLabel;
-
-    const board = [state.equipment.boardManufacturer, state.equipment.boardModel].filter(Boolean).join(" ");
-    document.getElementById("sum-board").textContent = board || "—";
-
-    document.getElementById("sum-status").textContent = LABELS.status[state.condition.status] || "—";
-
-    const problemsRow = document.getElementById("sum-problems-row");
-    if (state.condition.problems.length) {
-      problemsRow.hidden = false;
-      document.getElementById("sum-problems").textContent =
-        state.condition.problems.map(p => LABELS.problems[p] || p).join(" / ");
-    } else {
-      problemsRow.hidden = true;
-    }
-
-    const participationEl = document.getElementById("sum-participation");
-    participationEl.innerHTML = "";
-    state.collaborationTypes.forEach(t => {
-      const span = document.createElement("span");
-      span.className = "tag";
-      span.textContent = LABELS.participation[t] || t;
-      participationEl.appendChild(span);
-    });
-    if (!state.collaborationTypes.length) participationEl.textContent = "—";
-
-    document.getElementById("sum-location").textContent = state.location.country || "—";
-  }
-
-  document.getElementById("mobile-summary-toggle").addEventListener("click", () => {
-    document.getElementById("side-right").classList.toggle("expanded");
-    const caret = document.getElementById("mobile-summary-caret");
-    const expanded = document.getElementById("side-right").classList.contains("expanded");
-    caret.innerHTML = expanded ? "&#9652;" : "&#9662;";
-  });
-
-  /* ==================================================
-     DROPZONES DE FOTOGRAFÍAS (solo en memoria, sin localStorage)
-     ================================================== */
-  function setupDropzone(zoneId, inputId, previewId, slot) {
-    const zone = document.getElementById(zoneId);
-    const input = document.getElementById(inputId);
-    const preview = document.getElementById(previewId);
-
-    zone.addEventListener("click", () => input.click());
-    zone.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") input.click(); });
-
-    ["dragover", "dragenter"].forEach(evt =>
-      zone.addEventListener(evt, e => { e.preventDefault(); zone.classList.add("drag"); })
-    );
-    ["dragleave", "dragend", "drop"].forEach(evt =>
-      zone.addEventListener(evt, () => zone.classList.remove("drag"))
-    );
-    zone.addEventListener("drop", e => {
-      e.preventDefault();
-      handleFiles(e.dataTransfer.files);
-    });
-    input.addEventListener("change", () => handleFiles(input.files));
-
-    function handleFiles(fileList) {
-      const files = Array.from(fileList).filter(f => f.type.startsWith("image/"));
-      if (!files.length) return;
-      preview.innerHTML = "";
-      const f = files[0];
-      photos[slot] = f;
-      renderThumb(f, () => { photos[slot] = null; });
-      input.value = "";
-    }
-
-    function renderThumb(file, onRemove) {
-      const url = URL.createObjectURL(file);
-      const item = document.createElement("div");
-      item.className = "preview-item";
-      const img = document.createElement("img");
-      img.src = url;
-      img.alt = file.name;
-      const rm = document.createElement("button");
-      rm.type = "button";
-      rm.className = "rm";
-      rm.textContent = "×";
-      rm.addEventListener("click", e => {
-        e.stopPropagation();
-        onRemove();
-        item.remove();
-        URL.revokeObjectURL(url);
+    if (kind === "maker") {
+      return Object.assign(row, {
+        collaboration_types: ["fabricante"],
+        equipment_type: "fabricante",
+        equipment_brand: clean("company"),
+        equipment_model: clean("models"),
+        technical_notes: clean("techData"),
+        condition_description: clean("comments"),
+        availability_options: v.lend ? ["prestar-maquina"] : []
       });
-      item.appendChild(img);
-      item.appendChild(rm);
-      preview.appendChild(item);
     }
+    return Object.assign(row, {
+      collaboration_types: types,
+      equipment_model: clean("machine"),
+      condition_description: clean("help"),
+      technical_notes: clean("comments")
+    });
   }
 
-  setupDropzone("dz-equipment", "dz-equipment-input", "dz-equipment-preview", "equipment");
-  setupDropzone("dz-board", "dz-board-input", "dz-board-preview", "board");
+  /* ==================================================
+     BORRADOR LOCAL (nunca guarda el consentimiento)
+     ================================================== */
+  const STORAGE_KEY = "nopal_colabora_v2";
+  let draft = { types: [], maker: {}, people: {} };
+  try {
+    localStorage.removeItem("nopal_colabora_v1"); // borrador del formulario anterior
+    draft = Object.assign(draft, JSON.parse(localStorage.getItem(STORAGE_KEY)) || {});
+  } catch (e) { /* almacenamiento no disponible o dañado */ }
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(draft)); } catch (e) { /* se ignora */ }
+  }
 
   /* ==================================================
-     ENVÍO
+     OPCIONES: la pantalla principal y el formulario comparten selección
      ================================================== */
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    if (!validateStep(5)) return;
+  const boxes = Array.from(document.querySelectorAll("[data-collab]"));
+  const counter = document.querySelector("[data-count]");
 
-    btnSubmit.disabled = true;
-    const notice = document.getElementById("demo-notice");
-    notice.hidden = true;
+  function paintTypes() {
+    boxes.forEach(b => { b.checked = draft.types.indexOf(b.value) !== -1; });
+    const n = draft.types.length;
+    counter.textContent = n === 0 ? counter.dataset.none : n === 1 ? T.one : T.many.replace("{n}", n);
+  }
 
-    try {
-      const result = await submitCollaboration(JSON.parse(JSON.stringify(state)), photos);
-      if (result && result.demo) {
-        notice.hidden = false;
-        notice.innerHTML = T.demoNotice;
-        showToast(T.toastDemo);
-      } else {
-        showToast(T.toastSent);
-        localStorage.removeItem(STORAGE_KEY);
-      }
-    } catch (err) {
-      notice.hidden = false;
-      notice.innerHTML = "<b>" + T.errorLabel + ":</b> " + err.message;
-    } finally {
-      btnSubmit.disabled = false;
+  boxes.forEach(box => box.addEventListener("change", () => {
+    draft.types = draft.types.filter(v => v !== box.value);
+    if (box.checked) draft.types.push(box.value);
+    document.getElementById("pick").classList.remove("bad");
+    paintTypes();
+    save();
+  }));
+
+  /* ==================================================
+     FORMULARIOS
+     ================================================== */
+  function values(form) {
+    const out = {};
+    form.querySelectorAll("[name]").forEach(el => {
+      out[el.name] = el.type === "checkbox" ? el.checked : el.value;
+    });
+    return out;
+  }
+
+  function showError(form, message, withLink) {
+    const box = form.querySelector(".form-error");
+    box.textContent = message;
+    if (withLink) {
+      const a = document.createElement("a");
+      a.href = ISSUES_URL;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = T.failedLink;
+      box.appendChild(a);
+      box.appendChild(document.createTextNode("."));
     }
+    box.hidden = false;
+  }
+
+  function validate(form, kind) {
+    let first = null, message = "";
+    const fail = (el, msg) => { if (!first) { first = el; message = msg; } };
+
+    if (kind === "people") {
+      const pick = document.getElementById("pick");
+      const bad = draft.types.length === 0;
+      pick.classList.toggle("bad", bad);
+      if (bad) fail(pick.querySelector("input"), T.needOption);
+    }
+    form.querySelectorAll("input[required]:not([type=checkbox]),textarea[required]").forEach(el => {
+      const empty = !el.value.trim();
+      const badMail = el.type === "email" && !empty && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+      el.setAttribute("aria-invalid", String(empty || badMail));
+      if (empty) fail(el, T.required);
+      else if (badMail) fail(el, T.badEmail);
+    });
+    const consent = form.querySelector("[name=consent]");
+    consent.closest(".consent").classList.toggle("bad", !consent.checked);
+    if (!consent.checked) fail(consent, T.needConsent);
+
+    if (first) { showError(form, message, false); first.focus(); }
+    return !first;
+  }
+
+  document.querySelectorAll("form[data-kind]").forEach(form => {
+    const kind = form.dataset.kind;
+    const done = form.parentElement.querySelector(".done");
+    const button = form.querySelector("[type=submit]");
+    const label = button.textContent;
+    let pendingId = null; // se reutiliza al reintentar para no duplicar el registro
+
+    Object.keys(draft[kind] || {}).forEach(name => {
+      const el = form.elements[name];
+      if (!el) return;
+      if (el.type === "checkbox") el.checked = !!draft[kind][name];
+      else el.value = draft[kind][name];
+    });
+
+    form.addEventListener("input", e => {
+      const v = values(form);
+      delete v.consent;
+      delete v.nopal_hp;
+      draft[kind] = v;
+      save();
+      e.target.removeAttribute("aria-invalid");
+      if (e.target.name === "consent") e.target.closest(".consent").classList.remove("bad");
+      form.querySelector(".form-error").hidden = true;
+    });
+
+    function finish() {
+      form.reset();
+      draft[kind] = {};
+      if (kind === "people") { draft.types = []; paintTypes(); }
+      save();
+      pendingId = null;
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    }
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (button.disabled) return;
+      form.querySelector(".form-error").hidden = true;
+      if (!validate(form, kind)) return;
+
+      const v = values(form);
+      if (v.nopal_hp) { finish(); return; } // campo trampa para bots
+
+      pendingId = pendingId || newId();
+      const row = Object.assign({ id: pendingId }, buildRow(kind, v, draft.types.slice()));
+
+      button.disabled = true;
+      button.textContent = T.sending;
+      try {
+        await send(row);
+        finish();
+      } catch (err) {
+        console.warn("[NOPAL Colabora] envío fallido:", err.message);
+        if (err.status === 429) showError(form, T.tooMany, false);
+        else showError(form, T.failed, true);
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+
+    done.querySelector("[data-again]").addEventListener("click", () => {
+      done.hidden = true;
+      form.hidden = false;
+      form.querySelector("input").focus();
+    });
   });
 
   /* ==================================================
-     TOAST
+     LAS 3 PANTALLAS (#inicio, #fabricantes, #personas)
      ================================================== */
-  let toastTimer = null;
-  function showToast(msg) {
-    const toast = document.getElementById("toast");
-    toast.textContent = msg;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+  const screens = Array.from(document.querySelectorAll(".screen"));
+  const langLink = document.querySelector("[data-lang-link]");
+  const langBase = langLink.getAttribute("href");
+
+  function route(moveFocus) {
+    const wanted = location.hash.slice(1);
+    // El enlace "saltar al contenido" no cambia de pantalla.
+    if (wanted === "contenido") return;
+    const name = Object.prototype.hasOwnProperty.call(T.title, wanted) ? wanted : "inicio";
+    screens.forEach(s => { s.hidden = s.dataset.screen !== name; });
+    document.title = T.title[name];
+    langLink.setAttribute("href", langBase + (name === "inicio" ? "" : "#" + name));
+    if (moveFocus) {
+      window.scrollTo(0, 0);
+      screens.find(s => !s.hidden).querySelector("h1").focus({ preventScroll: true });
+    }
   }
 
-  /* ==================================================
-     INIT
-     ================================================== */
-  loadLocal();
-  applyStateToForm();
-  refreshConditionalBlocks();
-  updateSummary();
-  goToStep(currentStep);
+  window.addEventListener("hashchange", () => route(true));
+  paintTypes();
+  route(false);
 })();

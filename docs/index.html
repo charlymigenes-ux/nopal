@@ -5,427 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOPAL — Node Operation, Printer And Laser</title>
 <meta name="description" content="Panel de control autoalojado que unifica impresoras 3D (Klipper, Marlin, Bambu Lab, Elegoo, FlashForge), láser/CNC GRBL, plugins y una app Android complementaria en un solo dashboard.">
-<meta name="theme-color" content="#0a0d09">
+<meta name="theme-color" content="#fcf8f0">
+<link rel="alternate" hreflang="es" href="https://charlymigenes-ux.github.io/nopal/">
+<link rel="alternate" hreflang="en" href="https://charlymigenes-ux.github.io/nopal/en/">
 <link rel="icon" href="assets/img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --green:#39D62E;
-    --green-bright:#6dff5f;
-    --green-dark:#1f8a19;
-    --green-soft:rgba(57,214,46,0.10);
-    --green-line:rgba(57,214,46,0.28);
-    --ink:#0a0c09;
-    --ink-soft:#0e120c;
-    --surface:#12160f;
-    --surface-2:#171d13;
-    --border:#242b1f;
-    --border-soft:#1b2117;
-    --text:#f1f4ec;
-    --text-dim:#aab5a2;
-    --text-faint:#71806e;
-    --radius:16px;
-    --radius-sm:10px;
-    --maxw:1180px;
-    --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --font-head:"Space Grotesk",var(--font-body);
-    --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;
-    --ease:cubic-bezier(.22,.9,.35,1);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  ::selection{background:var(--green);color:#06210a;}
-  body{
-    margin:0;
-    font-family:var(--font-body);
-    background:var(--ink);
-    color:var(--text);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    position:relative;
-  }
-  body::before{
-    content:"";
-    position:fixed;inset:0;z-index:0;pointer-events:none;
-    background-image:radial-gradient(rgba(57,214,46,0.14) 1px, transparent 1px);
-    background-size:26px 26px;
-    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 72%);
-    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 72%);
-    opacity:.55;
-  }
-  a{color:var(--green);text-decoration:none;}
-  a:hover{text-decoration:underline;}
-  img{max-width:100%;display:block;}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1;}
-  section{padding:100px 0;position:relative;z-index:1;}
-  h1,h2,h3{font-family:var(--font-head);line-height:1.15;margin:0 0 12px;letter-spacing:-0.01em;}
-  h2{font-size:34px;color:#fff;}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    color:var(--green);
-    font-family:var(--font-mono);
-    font-size:12.5px;
-    font-weight:600;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    margin-bottom:14px;
-  }
-  .eyebrow::before{
-    content:"";width:7px;height:7px;border-radius:2px;
-    background:var(--green);box-shadow:0 0 10px var(--green);
-    flex:none;
-  }
-  .lead{color:var(--text-dim);font-size:17px;max-width:640px;}
-  code{font-family:var(--font-mono);}
-
-  :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px;}
-
-  .skip-link{
-    position:fixed;top:-60px;left:16px;z-index:200;
-    background:var(--green);color:#06210a;font-weight:700;
-    padding:10px 16px;border-radius:8px;transition:top .2s var(--ease);
-  }
-  .skip-link:focus{top:16px;text-decoration:none;}
-
-  /* NAV */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(10,12,9,0.78);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border-soft);
-  }
-  nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px;}
-  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:700;font-size:18px;color:#fff;}
-  .brand .mark{
-    height:34px;width:auto;border-radius:8px;overflow:hidden;flex:none;
-    background:#000;border:1px solid var(--border);display:flex;align-items:center;
-  }
-  .brand .mark img{height:34px;width:auto;max-width:none;display:block;}
-  .navlinks{display:flex;gap:6px;align-items:center;}
-  .navlinks a{
-    color:var(--text-dim);font-size:13.5px;font-weight:600;
-    font-family:var(--font-mono);letter-spacing:.02em;
-    padding:9px 12px;border-radius:8px;transition:color .15s var(--ease),background .15s var(--ease);
-  }
-  .navlinks a:hover{color:var(--text);text-decoration:none;background:var(--surface);}
-  .navlinks a.active{color:var(--green);}
-  .navlinks a.cta{
-    color:#06210a;background:var(--green);padding:9px 16px;border-radius:8px;
-    display:inline-flex;align-items:center;gap:7px;margin-left:8px;
-  }
-  .navlinks a.cta:hover{background:var(--green-bright);text-decoration:none;color:#06210a;}
-  .navlinks a.cta svg{width:16px;height:16px;}
-  .burger{
-    display:none;background:var(--surface);border:1px solid var(--border);color:#fff;
-    border-radius:8px;width:40px;height:40px;align-items:center;justify-content:center;
-    cursor:pointer;flex:none;
-  }
-  .burger svg{width:20px;height:20px;}
-  .burger .icon-close{display:none;}
-  .burger[aria-expanded="true"] .icon-menu{display:none;}
-  .burger[aria-expanded="true"] .icon-close{display:block;}
-
-  /* HERO */
-  .hero{
-    padding:96px 0 92px;
-    background:
-      radial-gradient(circle at 18% 10%, rgba(57,214,46,0.16), transparent 45%),
-      radial-gradient(circle at 88% 55%, rgba(57,214,46,0.09), transparent 50%),
-      var(--ink);
-    text-align:center;
-    border-bottom:1px solid var(--border-soft);
-    overflow:clip;
-  }
-  .status-pill{
-    display:inline-flex;align-items:center;gap:9px;
-    font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);
-    border:1px solid var(--border);background:var(--surface);
-    padding:7px 14px 7px 10px;border-radius:999px;margin-bottom:28px;
-  }
-  .status-pill .dot{
-    width:8px;height:8px;border-radius:50%;background:var(--green);
-    box-shadow:0 0 0 0 rgba(57,214,46,0.55);
-    animation:pulse 2.2s infinite;
-  }
-  @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(57,214,46,0.55);}
-    70%{box-shadow:0 0 0 9px rgba(57,214,46,0);}
-    100%{box-shadow:0 0 0 0 rgba(57,214,46,0);}
-  }
-  .logo-orb{position:relative;width:104px;height:118px;margin:0 auto 22px;overflow:hidden;}
-  .logo-orb::before{
-    content:"";position:absolute;inset:-30px;border-radius:50%;
-    background:radial-gradient(circle, rgba(57,214,46,0.35), transparent 70%);
-    filter:blur(6px);z-index:0;
-  }
-  .hero img.logo{position:relative;z-index:1;height:148px;width:auto;display:block;margin:0 auto;}
-  .hero h1{
-    font-size:56px;font-weight:700;color:#fff;
-    letter-spacing:-0.03em;
-  }
-  .hero h1 span{color:var(--green);}
-  .hero .tagline{
-    font-size:19px;color:var(--text-dim);max-width:640px;margin:16px auto 34px;
-  }
-  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:38px;}
-  .badge{
-    font-family:var(--font-mono);
-    font-size:12px;font-weight:600;color:var(--green);
-    border:1px solid var(--green-line);background:var(--green-soft);
-    padding:6px 13px;border-radius:999px;
-  }
-  .btnrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-  .btn{
-    display:inline-flex;align-items:center;gap:9px;
-    padding:13px 22px;border-radius:10px;font-weight:700;font-size:15px;
-    border:1px solid transparent;cursor:pointer;transition:transform .15s var(--ease),background .15s var(--ease),border-color .15s var(--ease),box-shadow .15s var(--ease);
-    font-family:var(--font-body);
-  }
-  .btn svg{width:17px;height:17px;flex:none;}
-  .btn:hover{transform:translateY(-2px);text-decoration:none;}
-  .btn-primary{background:var(--green);color:#06210a;box-shadow:0 0 0 rgba(57,214,46,0);}
-  .btn-primary:hover{background:var(--green-bright);color:#06210a;box-shadow:0 8px 26px -8px rgba(57,214,46,0.55);}
-  .btn-outline{background:var(--surface);color:#fff;border-color:var(--border);}
-  .btn-outline:hover{border-color:var(--green);color:var(--green);}
-
-  .stat-strip{
-    display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-top:64px;
-    border-top:1px solid var(--border-soft);padding-top:36px;
-  }
-  .stat{padding:0 34px;text-align:left;border-left:1px solid var(--border-soft);}
-  .stat:first-child{border-left:none;}
-  .stat b{display:block;font-family:var(--font-head);font-size:26px;color:#fff;}
-  .stat span{font-family:var(--font-mono);font-size:12px;color:var(--text-faint);letter-spacing:.03em;}
-
-  /* REVEAL */
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
-  .reveal.in-view{opacity:1;transform:none;}
-  @media (prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none;}
-    html{scroll-behavior:auto;}
-    .status-pill .dot{animation:none;}
-  }
-
-  /* ICONS */
-  .ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
-
-  /* FEATURES — BENTO */
-  .features{background:var(--ink-soft);}
-  .bento{
-    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(148px,auto);
-    gap:16px;margin-top:48px;
-  }
-  .fcard{
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:24px;position:relative;overflow:hidden;
-    transition:border-color .2s var(--ease),transform .2s var(--ease);
-  }
-  .fcard:hover{border-color:var(--green-line);transform:translateY(-3px);}
-  .fcard.big{grid-column:span 2;grid-row:span 2;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;}
-  .fcard.big .shot{
-    position:absolute;inset:0;
-    background:linear-gradient(180deg, rgba(10,12,9,0.15) 0%, rgba(10,12,9,0.96) 78%), var(--shot) center/cover no-repeat;
-  }
-  .fcard.big .ficon,.fcard.big h3,.fcard.big p{position:relative;z-index:1;}
-  .fcard.big h3{font-size:21px;}
-  .ficon{
-    width:42px;height:42px;border-radius:11px;
-    background:var(--green-soft);color:var(--green);
-    display:flex;align-items:center;justify-content:center;
-    margin-bottom:16px;flex:none;border:1px solid var(--green-line);
-  }
-  .fcard h3{font-family:var(--font-head);font-size:16.5px;color:#fff;margin:0 0 6px;}
-  .fcard p{color:var(--text-dim);font-size:14px;margin:0;}
-  @media (min-width:861px){
-    .fcard:nth-child(2),.fcard:nth-child(3){grid-row:span 1;}
-  }
-
-  /* ARCHITECTURE */
-  .arch{
-    display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center;margin-top:44px;
-  }
-  .arch .imgwrap{border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;background:var(--surface);}
-  .arch img{border-radius:0;}
-  table.ports{width:100%;border-collapse:collapse;font-size:13.5px;font-family:var(--font-mono);}
-  table.ports th, table.ports td{
-    text-align:left;padding:12px 10px;border-bottom:1px solid var(--border);
-  }
-  table.ports th{color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;}
-  table.ports td{color:var(--text-dim);}
-  table.ports tr:last-child td{border-bottom:none;}
-  table.ports .port-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 6px var(--green);}
-  table.ports code{color:var(--text);background:rgba(255,255,255,0.06);padding:2px 7px;border-radius:5px;font-size:12.5px;}
-
-  /* GALLERY */
-  .gallery{background:var(--ink);}
-  .grid-gallery{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;
-  }
-  .gitem{
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    overflow:hidden;cursor:zoom-in;transition:transform .2s var(--ease),border-color .2s var(--ease);
-    position:relative;
-  }
-  .gitem:hover{transform:translateY(-4px);border-color:var(--green-line);}
-  .gitem .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;}
-  .gitem img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease);}
-  .gitem:hover img{transform:scale(1.06);}
-  .gitem .zoom{
-    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    background:rgba(10,12,9,0.35);opacity:0;transition:opacity .2s var(--ease);
-  }
-  .gitem:hover .zoom{opacity:1;}
-  .gitem .zoom svg{width:34px;height:34px;color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));}
-  .gitem .cap{padding:14px 16px;font-size:13.5px;color:var(--text-dim);}
-  .gitem .cap b{color:#fff;display:block;font-size:14.5px;margin-bottom:3px;font-family:var(--font-head);font-weight:600;}
-
-  /* LIGHTBOX */
-  .lightbox{
-    display:none;position:fixed;inset:0;background:rgba(5,7,4,0.94);
-    z-index:100;align-items:center;justify-content:center;padding:40px;
-  }
-  .lightbox.open{display:flex;}
-  .lightbox img{max-width:min(1100px,92vw);max-height:86vh;border-radius:10px;border:1px solid var(--border);}
-  .lightbox .close{
-    position:absolute;top:24px;right:32px;color:#fff;
-    background:var(--surface);border:1px solid var(--border);border-radius:10px;
-    width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  }
-  .lightbox .close svg{width:20px;height:20px;}
-
-  /* INSTALL */
-  .install{background:var(--ink-soft);}
-  .steps{margin-top:44px;display:grid;gap:0;position:relative;}
-  .step{
-    display:flex;gap:20px;padding:22px 0;align-items:flex-start;position:relative;
-  }
-  .step:not(:last-child)::after{
-    content:"";position:absolute;left:15px;top:46px;bottom:-4px;width:1px;background:var(--border);
-  }
-  .stepnum{
-    flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#06210a;
-    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
-    font-family:var(--font-mono);position:relative;z-index:1;
-  }
-  .step b{color:#fff;font-family:var(--font-head);font-size:16px;font-weight:600;}
-  .step p{margin:4px 0 0;color:var(--text-dim);font-size:14.5px;}
-  .codebox{
-    position:relative;background:#080a06;border:1px solid var(--border);border-radius:12px;
-    margin-top:28px;font-family:var(--font-mono);
-    font-size:13.5px;color:#c9f7c4;overflow-x:auto;line-height:1.9;
-  }
-  .codebox .titlebar{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:11px 16px;border-bottom:1px solid var(--border);
-  }
-  .codebox .dots{display:flex;gap:7px;}
-  .codebox .dots span{width:10px;height:10px;border-radius:50%;background:var(--border);}
-  .codebox .tabname{font-size:12px;color:var(--text-faint);}
-  .codebox pre{margin:0;padding:20px 22px;white-space:pre;overflow-x:auto;}
-  .codebox .copy{
-    background:var(--surface-2);color:var(--text-dim);
-    border:1px solid var(--border);border-radius:7px;padding:6px 12px;font-size:12px;cursor:pointer;
-    display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);
-  }
-  .codebox .copy:hover{color:#fff;border-color:var(--green);}
-  .codebox .copy svg{width:13px;height:13px;}
-  .codebox .muted{color:#4c5945;}
-
-  /* DOCS */
-  .grid-docs{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px;
-  }
-  .dcard{
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:26px;display:flex;flex-direction:column;gap:12px;
-    transition:border-color .2s var(--ease),transform .2s var(--ease);
-  }
-  .dcard:hover{border-color:var(--green-line);transform:translateY(-3px);}
-  .dcard .ficon{margin-bottom:2px;}
-  .dcard h3{color:#fff;font-family:var(--font-head);font-size:17px;margin:0;font-weight:600;}
-  .dcard p{color:var(--text-dim);font-size:14px;margin:0;flex:1;}
-  .dcard a.btn{align-self:flex-start;padding:9px 16px;font-size:13.5px;}
-  .dcard-featured{grid-column:1/-1;border-color:var(--green-line);}
-  .dcard-featured .dcard-actions{display:flex;flex-wrap:wrap;gap:12px;}
-
-  /* COLABORA CTA */
-  .collab-cta{padding:0 0 96px;}
-  .collab-banner{
-    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
-    background:var(--surface);border:1px solid var(--green-line);border-radius:var(--radius);
-    padding:28px 32px;position:relative;overflow:hidden;
-  }
-  .collab-banner::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 90% 10%, rgba(57,214,46,0.14), transparent 55%);
-    pointer-events:none;
-  }
-  .collab-banner .ct{position:relative;z-index:1;max-width:640px;}
-  .collab-banner .eyebrow{margin-bottom:8px;}
-  .collab-banner h3{font-family:var(--font-head);font-size:19px;color:#fff;margin:0 0 6px;}
-  .collab-banner p{color:var(--text-dim);font-size:14px;margin:0;}
-  .collab-banner .btn{position:relative;z-index:1;flex:none;}
-  @media (max-width:640px){
-    .collab-banner{padding:24px;}
-  }
-
-  footer{
-    border-top:1px solid var(--border-soft);padding:56px 0 28px;
-    color:var(--text-dim);font-size:13.5px;background:var(--ink-soft);
-  }
-  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:36px;}
-  .fgrid .fbrand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:700;color:#fff;font-size:17px;margin-bottom:10px;}
-  .fgrid .fbrand .mark{height:30px;width:auto;border-radius:7px;overflow:hidden;background:#000;border:1px solid var(--border);flex:none;display:flex;align-items:center;}
-  .fgrid .fbrand .mark img{height:30px;width:auto;max-width:none;display:block;}
-  .fgrid p{color:var(--text-faint);font-size:13.5px;max-width:280px;margin:0;}
-  .fcol h4{font-family:var(--font-mono);color:var(--text);font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 14px;font-weight:600;}
-  .fcol{display:flex;flex-direction:column;gap:10px;}
-  .fcol a{color:var(--text-dim);font-size:14px;}
-  .fcol a:hover{color:var(--green);text-decoration:none;}
-  .fbottom{
-    border-top:1px solid var(--border-soft);padding-top:22px;
-    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
-    font-family:var(--font-mono);font-size:12.5px;color:var(--text-faint);
-  }
-
-  @media (max-width:960px){
-    .fgrid{grid-template-columns:1fr 1fr;}
-    .grid-docs{grid-template-columns:1fr 1fr;}
-  }
-  @media (max-width:860px){
-    .navlinks{
-      position:fixed;top:61px;left:0;right:0;background:var(--ink-soft);
-      border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;
-      padding:14px;gap:4px;transform:translateY(-140%);transition:transform .25s var(--ease);
-      max-height:calc(100vh - 61px);overflow-y:auto;
-    }
-    .navlinks.open{transform:translateY(0);}
-    .navlinks a{padding:13px 14px;}
-    .navlinks a.cta{margin-left:0;justify-content:center;}
-    .burger{display:flex;}
-    .hero h1{font-size:38px;}
-    .hero{padding:64px 0 64px;}
-    .bento{grid-template-columns:1fr 1fr;}
-    .fcard.big{grid-column:span 2;grid-row:span 1;min-height:220px;}
-    .arch{grid-template-columns:1fr;}
-    .grid-gallery{grid-template-columns:1fr 1fr;}
-    .grid-docs{grid-template-columns:1fr;}
-    .fgrid{grid-template-columns:1fr;gap:28px;}
-    .stat-strip{gap:18px 0;}
-    .stat{border-left:none;padding:0 18px;text-align:center;}
-  }
-  @media (max-width:560px){
-    .bento{grid-template-columns:1fr;}
-    .fcard.big{grid-column:span 1;}
-    .grid-gallery{grid-template-columns:1fr;}
-    section{padding:64px 0;}
-    .hero h1{font-size:32px;}
-    h2{font-size:27px;}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/home.css?v=3">
+<script src="assets/js/tema.js?v=1"></script>
 </head>
 <body>
 
@@ -449,14 +37,15 @@
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 9.500h1.500a2.500 2.500 0 0 1 0 5H17"/><path d="M8 3v2M11.500 3v2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10.200A4.200 4.200 0 0 1 12 7.200a4.200 4.200 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20Z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
 </svg>
 
 <header>
   <nav class="wrap">
     <a class="brand" href="#main">
-      <span class="mark"><img src="assets/img/logo.jpg" alt="NOPAL"></span>
-      NOPAL
+      <span class="mark"><img src="assets/img/logo-vertical.png" alt="NOPAL" width="335" height="500"></span>
     </a>
     <button class="burger" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">
       <svg class="ic icon-menu"><use href="#i-menu"/></svg>
@@ -475,14 +64,19 @@
         GitHub
       </a>
     </div>
+    <div class="tools">
+      <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Tema oscuro" title="Cambiar tema"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/></svg></button>
+      <a class="lang" href="en/" hreflang="en" aria-label="English version">EN</a>
+    </div>
   </nav>
 </header>
 
 <main id="main">
 <section class="hero">
   <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
     <div class="status-pill"><span class="dot"></span> Panel en vivo · impresoras, láser y CNC conectados por red</div>
-    <div class="logo-orb"><img class="logo" src="assets/img/logo-vertical.png" alt="NOPAL logo"></div>
     <h1>NOPAL<span>.</span></h1>
     <p class="tagline">Node Operation, Printer And Laser — un dashboard autoalojado que unifica el control de
       impresoras 3D de 5 marcas, cortadoras láser y ruteadoras CNC GRBL, una galería de plugins y
@@ -501,6 +95,14 @@
       <a class="btn btn-outline" href="https://github.com/charlymigenes-ux/nopal" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Ver en GitHub</a>
       <a class="btn btn-outline" href="manual/NOPAL_Manual_Usuario.pdf" target="_blank"><svg class="ic"><use href="#i-download"/></svg> Descargar manual (PDF)</a>
     </div>
+      </div>
+      <div class="hero-photos">
+        <button type="button" class="hshot" aria-label="Ampliar imagen: Panel de control de NOPAL con los dispositivos del taller"><img src="assets/img/portada/inicio.webp" alt="Panel de control de NOPAL con los dispositivos del taller" decoding="async"></button>
+        <button type="button" class="hshot" aria-label="Ampliar imagen: TUNA-Screen, la interfaz táctil de NOPAL"><img src="assets/img/portada/tunascreen.webp" alt="TUNA-Screen, la interfaz táctil de NOPAL" decoding="async"></button>
+        <button type="button" class="hshot" aria-label="Ampliar imagen: Galería de plugins de NOPAL"><img src="assets/img/portada/plugins.webp" alt="Galería de plugins de NOPAL" decoding="async"></button>
+        <button type="button" class="hshot" aria-label="Ampliar imagen: Creador de formas de NOPAL"><img src="assets/img/portada/creador-formas.webp" alt="Creador de formas de NOPAL" decoding="async"></button>
+      </div>
+    </div>
 
     <div class="stat-strip">
       <div class="stat"><b>5</b><span>MARCAS DE IMPRESORA 3D</span></div>
@@ -518,8 +120,8 @@
     <p class="lead">Impresoras 3D de 5 marcas, láser/CNC GRBL, una galería de plugins y tu biblioteca de modelos,
       en una sola aplicación web servida desde un host en tu red local.</p>
     <div class="bento">
-      <div class="fcard big reveal" style="--shot:url(images/dashboard.png);">
-        <div class="shot"></div>
+      <div class="fcard big reveal">
+        <button type="button" class="shot zoomable" data-full="images/dashboard.png" aria-label="Ampliar imagen: Dashboard unificado" style="background-image:url(images/dashboard.png);"><span class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></span></button>
         <div class="ficon"><svg class="ic"><use href="#i-grid"/></svg></div>
         <h3>Dashboard unificado</h3>
         <p>Todas las impresoras, láseres y CNC de la red en una vista, clasificados por color según tipo y estado, en tarjetas o lista compacta.</p>
@@ -552,7 +154,7 @@
       <div class="fcard reveal">
         <div class="ficon"><svg class="ic"><use href="#i-phone"/></svg></div>
         <h3>TUNA-Screen (app Android)</h3>
-        <p>Vincula un celular o tablet con un código de 6 dígitos y controla cualquier máquina — o montá una tablet en la impresora como pantalla de estado dedicada.</p>
+        <p>Vincula un celular o tablet con un código de 6 dígitos y controla cualquier máquina — o monta una tablet en la impresora como pantalla de estado dedicada.</p>
       </div>
       <div class="fcard reveal">
         <div class="ficon"><svg class="ic"><use href="#i-sliders"/></svg></div>
@@ -619,7 +221,7 @@
     <div class="eyebrow">Arquitectura</div>
     <h2>Un host, toda tu red de máquinas</h2>
     <div class="arch">
-      <div class="imgwrap reveal"><img src="assets/img/network-diagram.jpg" alt="Diagrama de red de NOPAL" loading="lazy"></div>
+      <div class="imgwrap reveal"><button type="button" class="zoomable" data-full="assets/img/network-diagram.jpg" aria-label="Ampliar imagen: Diagrama de red de NOPAL"><img src="assets/img/network-diagram.jpg" alt="Diagrama de red de NOPAL" loading="lazy"><span class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></span></button></div>
       <div class="reveal">
         <p class="lead" style="margin-bottom:20px;">El servidor de NOPAL (Python/FastAPI) corre en un host Debian/Raspberry Pi OS/Ubuntu,
           junto con una instancia de Moonraker por impresora Klipper. Las demás marcas hablan cada una su
@@ -640,7 +242,7 @@
   </div>
 </section>
 
-<section class="install" id="instalacion" style="background:var(--ink);">
+<section class="install" id="instalacion">
   <div class="wrap">
     <div class="eyebrow">Instalación</div>
     <h2>Listo en un par de minutos</h2>
@@ -737,7 +339,7 @@ NOPAL_PORT=9000 ./install.sh</pre>
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <div class="fbrand"><span class="mark"><img src="assets/img/logo.jpg" alt="NOPAL"></span>NOPAL</div>
+        <div class="fbrand"><span class="mark"><img src="assets/img/logo-vertical.png" alt="" width="335" height="500"></span>NOPAL</div>
         <p>Node Operation, Printer And Laser. Dashboard autoalojado para talleres con impresoras 3D, láser/CNC, plugins y app Android en red local.</p>
       </div>
       <div class="fcol">
@@ -758,6 +360,13 @@ NOPAL_PORT=9000 ./install.sh</pre>
         <a href="https://github.com/charlymigenes-ux/nopal/blob/main/LICENSE" target="_blank" rel="noopener">Licencia GPLv3</a>
       </div>
     </div>
+    <div class="sponsors">
+      <h4>Apoya el proyecto</h4>
+      <div class="sponsor-btns">
+        <a class="btn btn-primary" href="https://ko-fi.com/nopal_dash" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cup"/></svg> Apoyar en Ko-fi</a>
+        <a class="btn btn-green" href="https://www.paypal.com/donate/?hosted_button_id=WFK56JHFAR8TL" target="_blank" rel="noopener"><svg class="ic"><use href="#i-heart"/></svg> Donar con PayPal</a>
+      </div>
+    </div>
     <div class="fbottom">
       <span>NOPAL — Distribuido bajo GNU GPL v3.0</span>
       <span>hecho para talleres self-hosted</span>
@@ -766,95 +375,16 @@ NOPAL_PORT=9000 ./install.sh</pre>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
-  <button class="close" onclick="closeLightbox()" aria-label="Cerrar"><svg class="ic"><use href="#i-close"/></svg></button>
-  <img id="lightbox-img" src="" alt="">
+  <button type="button" class="close" aria-label="Cerrar"><svg class="ic"><use href="#i-close"/></svg></button>
+  <button type="button" class="lb-nav lb-prev" aria-label="Imagen anterior"><svg class="ic"><use href="#i-arrow"/></svg></button>
+  <figure class="lb-card">
+    <img id="lightbox-img" src="" alt="">
+    <figcaption class="lb-cap" id="lightbox-cap" aria-live="polite"></figcaption>
+  </figure>
+  <button type="button" class="lb-nav lb-next" aria-label="Imagen siguiente"><svg class="ic"><use href="#i-arrow"/></svg></button>
 </div>
 
-<script>
-  // lightbox
-  function openLightbox(full, alt){
-    var img = document.getElementById('lightbox-img');
-    img.src = full; img.alt = alt || '';
-    document.getElementById('lightbox').classList.add('open');
-  }
-  function closeLightbox(){
-    document.getElementById('lightbox').classList.remove('open');
-  }
-  document.querySelectorAll('.gitem').forEach(function(el){
-    var full = el.getAttribute('data-full');
-    var alt = el.querySelector('img').alt;
-    el.addEventListener('click', function(){ openLightbox(full, alt); });
-    el.addEventListener('keydown', function(e){
-      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(full, alt); }
-    });
-  });
-  document.getElementById('lightbox').addEventListener('click', function(e){
-    if(e.target === this) closeLightbox();
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') closeLightbox();
-  });
-
-  // mobile menu
-  var burger = document.getElementById('menuToggle');
-  var navlinks = document.getElementById('navlinks');
-  burger.addEventListener('click', function(){
-    var open = navlinks.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.querySelectorAll('.navlinks a').forEach(function(a){
-    a.addEventListener('click', function(){
-      navlinks.classList.remove('open');
-      burger.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  // copy install code
-  function copyCode(btn){
-    var box = btn.closest('.codebox').querySelector('pre');
-    var text = box.innerText.trim();
-    navigator.clipboard.writeText(text).then(function(){
-      var old = btn.innerHTML;
-      btn.innerHTML = '¡Copiado!';
-      setTimeout(function(){ btn.innerHTML = old; }, 1500);
-    });
-  }
-
-  // scroll reveal
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('in-view');
-          io.unobserve(entry.target);
-        }
-      });
-    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
-    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in-view'); });
-  }
-
-  // scrollspy
-  var navA = document.querySelectorAll('.navlinks a[href^="#"]');
-  var sections = Array.prototype.slice.call(navA).map(function(a){
-    return document.querySelector(a.getAttribute('href'));
-  }).filter(Boolean);
-  if('IntersectionObserver' in window && sections.length){
-    var spy = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        var id = '#' + entry.target.id;
-        var link = document.querySelector('.navlinks a[href="'+id+'"]');
-        if(!link) return;
-        if(entry.isIntersecting){
-          navA.forEach(function(a){ a.classList.remove('active'); });
-          link.classList.add('active');
-        }
-      });
-    }, {rootMargin:'-45% 0px -50% 0px'});
-    sections.forEach(function(s){ spy.observe(s); });
-  }
-</script>
+<script src="assets/js/home.js?v=2"></script>
 
 </body>
 </html>
