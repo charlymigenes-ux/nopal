@@ -13,7 +13,8 @@ on:
 
 jobs:
   smoke-test:
-    runs-on: ubuntu-latest
+    # 24.04 fijo: ubuntu-latest paso a 26.04, que no ofrece Python 3.9.
+    runs-on: ubuntu-24.04
     # 3.9 es la versión mínima soportada (issue #22 / PR #24: Qidi Q2, MKS Pi
     # y otros equipos con Debian Bullseye). Sin fail-fast: si una versión
     # falla, la otra termina igual y se ve cuál es.
@@ -77,7 +78,8 @@ jobs:
   # intentos o herramienta ausente) queda como aviso. Lógica en scripts/check_plugins_compat.py.
   plugins-compat:
     name: plugins-compat (Python 3.9)
-    runs-on: ubuntu-latest
+    # 24.04 fijo: ubuntu-latest paso a 26.04, que no ofrece Python 3.9.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
