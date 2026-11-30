@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOPAL — Node Operation, Printer And Laser</title>
+<meta name="description" content="Self-hosted control panel that brings 3D printers (Klipper, Marlin, Bambu Lab, Elegoo, FlashForge), GRBL laser/CNC, plugins and a companion Android app into a single dashboard.">
+<meta name="theme-color" content="#fcf8f0">
+<link rel="alternate" hreflang="es" href="https://charlymigenes-ux.github.io/nopal/">
+<link rel="alternate" hreflang="en" href="https://charlymigenes-ux.github.io/nopal/en/">
+<link rel="icon" href="../assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/home.css?v=3">
+<script src="../assets/js/tema.js?v=1"></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V4h12v5"/><rect x="4.5" y="9" width="15" height="7" rx="1.5"/><path d="M8 14h8v6H8z"/></symbol>
+  <symbol id="i-laser" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M9 12h11M4 18h13M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3"/><path d="M3 4.5v5h5"/><path d="M12 8v4.5l3 2"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6.5 10h4M8.5 8v4"/><circle cx="16" cy="9" r="1"/><circle cx="18" cy="12" r="1"/><path d="M7 6h10a4 4 0 0 1 4 4l1 5a2.5 2.5 0 0 1-4.7 1.4L16 14H8l-1.3 2.4A2.5 2.5 0 0 1 2 15l1-5a4 4 0 0 1 4-4Z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.2-.6.2-1.1.8-1.1H16a4 4 0 0 0 4-4c0-6-3.6-11-8-11Z"/><circle cx="7.5" cy="10.5" r="1.1"/><circle cx="11" cy="7" r="1.1"/><circle cx="15.5" cy="8.5" r="1.1"/><circle cx="16.3" cy="13" r="1.1"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 6 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-6-3.8-9s1.3-6.3 3.8-9Z"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M9 4h3.5a1.5 1.5 0 0 1 1.5 1.5V6a2 2 0 1 0 0 4v.5A1.5 1.5 0 0 1 12.5 12H11a2 2 0 1 1 0 4h1.5a1.5 1.5 0 0 1 1.5 1.5V21H6.5A1.5 1.5 0 0 1 5 19.5V15a2 2 0 1 0 0-4V9.5A1.5 1.5 0 0 1 6.5 8H9a2 2 0 1 0 0-4Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" stroke="none" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 9.500h1.500a2.500 2.500 0 0 1 0 5H17"/><path d="M8 3v2M11.500 3v2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10.200A4.200 4.200 0 0 1 12 7.200a4.200 4.200 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+</svg>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#main">
+      <span class="mark"><img src="../assets/img/logo-vertical.png" alt="NOPAL" width="335" height="500"></span>
+    </a>
+    <button class="burger" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu">
+      <svg class="ic icon-menu"><use href="#i-menu"/></svg>
+      <svg class="ic icon-close"><use href="#i-close"/></svg>
+    </button>
+    <div class="navlinks" id="navlinks">
+      <a href="#caracteristicas">Features</a>
+      <a href="#capturas">Screenshots</a>
+      <a href="#arquitectura">Architecture</a>
+      <a href="#instalacion">Installation</a>
+      <a href="#documentacion">Documentation</a>
+      <a href="https://charlymigenes-ux.github.io/nopal-demo/" target="_blank" rel="noopener">Live demo</a>
+      <a href="../colabora/en/">Collaborate</a>
+      <a class="cta" href="https://github.com/charlymigenes-ux/nopal" target="_blank" rel="noopener">
+        <svg class="ic" style="width:16px;height:16px;"><use href="#i-github"/></svg>
+        GitHub
+      </a>
+    </div>
+    <div class="tools">
+      <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Change theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/></svg></button>
+      <a class="lang" href="../" hreflang="es" aria-label="Versión en español">ES</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+    <div class="status-pill"><span class="dot"></span> Live panel · printers, laser and CNC connected over the network</div>
+    <h1>NOPAL<span>.</span></h1>
+    <p class="tagline">Node Operation, Printer And Laser — a self-hosted dashboard that unifies control of 3D printers from 5 brands, laser cutters and GRBL CNC routers, a plugin gallery and TUNA-Screen (its companion Android app), all in one place.</p>
+    <div class="badges">
+      <span class="badge">GPLv3</span>
+      <span class="badge">Python 3.9+</span>
+      <span class="badge">FastAPI</span>
+      <span class="badge">ES / EN</span>
+      <span class="badge">Plugins</span>
+      <span class="badge">TUNA-Screen</span>
+    </div>
+    <div class="btnrow">
+      <a class="btn btn-primary" href="https://charlymigenes-ux.github.io/nopal-demo/" target="_blank" rel="noopener">Try the live demo <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-outline" href="#instalacion">Quick install</a>
+      <a class="btn btn-outline" href="https://github.com/charlymigenes-ux/nopal" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> View on GitHub</a>
+      <a class="btn btn-outline" href="../manual/NOPAL_Manual_Usuario.pdf" target="_blank"><svg class="ic"><use href="#i-download"/></svg> Download manual (PDF, Spanish)</a>
+    </div>
+      </div>
+      <div class="hero-photos">
+        <button type="button" class="hshot" aria-label="Enlarge image: NOPAL control panel with the workshop devices"><img src="../assets/img/portada/inicio.webp" alt="NOPAL control panel with the workshop devices" decoding="async"></button>
+        <button type="button" class="hshot" aria-label="Enlarge image: TUNA-Screen, the NOPAL touch interface"><img src="../assets/img/portada/tunascreen.webp" alt="TUNA-Screen, the NOPAL touch interface" decoding="async"></button>
+        <button type="button" class="hshot" aria-label="Enlarge image: NOPAL plugin gallery"><img src="../assets/img/portada/plugins.webp" alt="NOPAL plugin gallery" decoding="async"></button>
+        <button type="button" class="hshot" aria-label="Enlarge image: NOPAL shape creator"><img src="../assets/img/portada/creador-formas.webp" alt="NOPAL shape creator" decoding="async"></button>
+      </div>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat"><b>5</b><span>3D PRINTER BRANDS</span></div>
+      <div class="stat"><b>3</b><span>MACHINE TYPES</span></div>
+      <div class="stat"><b>100%</b><span>SELF-HOSTED</span></div>
+      <div class="stat"><b>ES/EN</b><span>BILINGUAL INTERFACE</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="caracteristicas">
+  <div class="wrap">
+    <div class="eyebrow">Features</div>
+    <h2>Your whole workshop in a single panel</h2>
+    <p class="lead">3D printers from 5 brands, GRBL laser/CNC, a plugin gallery and your model library, in a single web app served from a host on your local network.</p>
+    <div class="bento">
+      <div class="fcard big reveal">
+        <button type="button" class="shot zoomable" data-full="../images/dashboard.png" aria-label="Enlarge image: Unified dashboard" style="background-image:url(../images/dashboard.png);"><span class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></span></button>
+        <div class="ficon"><svg class="ic"><use href="#i-grid"/></svg></div>
+        <h3>Unified dashboard</h3>
+        <p>Every printer, laser and CNC on the network in one view, color-coded by type and status, as cards or a compact list.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-printer"/></svg></div>
+        <h3>3D printers — 5 brands, one interface</h3>
+        <p>Klipper/Moonraker, standalone Marlin, Bambu Lab, Elegoo and FlashForge: live temperatures, toolhead movement and a print queue with ETA. Each brand has its own driver, true to how that hardware talks.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-laser"/></svg></div>
+        <h3>Laser and CNC (GRBL)</h3>
+        <p>Boards over the network (ESP3D/FluidNC) or USB/serial, several at once. The same hardware is registered as a laser (power/air assist) or a CNC (spindle/coolant) depending on its role, with jog, home and a live GRBL console.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-cube"/></svg></div>
+        <h3>Model and G-code library</h3>
+        <p>Browse, search and preview STL/3MF/STEP and G-code files in 3D. Send them to the queue, to the SD card or straight to a machine.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-history"/></svg></div>
+        <h3>Job history</h3>
+        <p>A searchable, per-machine log of every completed, cancelled or failed print or cut.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-puzzle"/></svg></div>
+        <h3>Plugin gallery</h3>
+        <p>Add Materials (filament inventory via Spoolman), Quote Calculator, Cameras and Workshop Automation (Arduino/ESP32) — without modifying the NOPAL core.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-phone"/></svg></div>
+        <h3>TUNA-Screen (Android app)</h3>
+        <p>Pair a phone or tablet with a 6-digit code and control any machine — or mount a tablet on the printer as a dedicated status screen.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-sliders"/></svg></div>
+        <h3>GRBL parameter editor</h3>
+        <p>Read and write every <code>$$</code> parameter on the controller, with plain-language descriptions.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-palette"/></svg></div>
+        <h3>Custom themes</h3>
+        <p>Light, Dark, NOPAL Style and Desert, plus a full color and background image editor. Bilingual ES/EN interface.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="capturas">
+  <div class="wrap">
+    <div class="eyebrow">Screenshots</div>
+    <h2>The interface in action</h2>
+    <p class="lead">Real screenshots of a NOPAL instance running on a local network. Click any of them to enlarge it.</p>
+    <div class="grid-gallery">
+      <div class="gitem reveal" data-full="../images/dashboard.png" tabindex="0" role="button" aria-label="Enlarge screenshot: Dashboard">
+        <div class="thumb"><img src="../images/dashboard.png" alt="NOPAL dashboard" loading="lazy"><div class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></div></div>
+        <div class="cap"><b>Dashboard</b>The status of every connected printer, laser and CNC at a glance.</div>
+      </div>
+      <div class="gitem reveal" data-full="../images/printers.png" tabindex="0" role="button" aria-label="Enlarge screenshot: 3D printers">
+        <div class="thumb"><img src="../images/printers.png" alt="3D printer panel" loading="lazy"><div class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></div></div>
+        <div class="cap"><b>3D printers</b>Klipper, Marlin, Bambu Lab, Elegoo and FlashForge in a single panel.</div>
+      </div>
+      <div class="gitem reveal" data-full="../images/laser-cnc.png" tabindex="0" role="button" aria-label="Enlarge screenshot: Laser and CNC">
+        <div class="thumb"><img src="../images/laser-cnc.png" alt="Laser and CNC panel" loading="lazy"><div class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></div></div>
+        <div class="cap"><b>Laser and CNC</b>GRBL control over the network or USB, with a live console.</div>
+      </div>
+      <div class="gitem reveal" data-full="../images/materials.png" tabindex="0" role="button" aria-label="Enlarge screenshot: Materials">
+        <div class="thumb"><img src="../images/materials.png" alt="Materials plugin (Spoolman)" loading="lazy"><div class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></div></div>
+        <div class="cap"><b>Materials</b>Your actual filament inventory, connected to the workshop via Spoolman.</div>
+      </div>
+      <div class="gitem reveal" data-full="../images/cotizador.png" tabindex="0" role="button" aria-label="Enlarge screenshot: Quote calculator">
+        <div class="thumb"><img src="../images/cotizador.png" alt="Quoting tool" loading="lazy"><div class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></div></div>
+        <div class="cap"><b>Quote calculator</b>The estimated cost of each print, laser or CNC job.</div>
+      </div>
+      <div class="gitem reveal" data-full="../images/cameras.png" tabindex="0" role="button" aria-label="Enlarge screenshot: Cameras">
+        <div class="thumb"><img src="../images/cameras.png" alt="Camera viewer" loading="lazy"><div class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></div></div>
+        <div class="cap"><b>Cameras</b>Watch each machine live from the panel itself.</div>
+      </div>
+      <div class="gitem reveal" data-full="../images/plugins.png" tabindex="0" role="button" aria-label="Enlarge screenshot: Plugin gallery">
+        <div class="thumb"><img src="../images/plugins.png" alt="Plugin gallery" loading="lazy"><div class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></div></div>
+        <div class="cap"><b>Plugin gallery</b>Add new tools without touching the NOPAL core.</div>
+      </div>
+      <div class="gitem reveal" data-full="../images/tunascreen.png" tabindex="0" role="button" aria-label="Enlarge screenshot: TUNA-Screen">
+        <div class="thumb"><img src="../images/tunascreen.png" alt="TUNA-Screen Android app" loading="lazy"><div class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></div></div>
+        <div class="cap"><b>TUNA-Screen</b>Control the workshop from a tablet or phone.</div>
+      </div>
+      <div class="gitem reveal" data-full="../images/library.png" tabindex="0" role="button" aria-label="Enlarge screenshot: Library">
+        <div class="thumb"><img src="../images/library.png" alt="Model and G-code library" loading="lazy"><div class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></div></div>
+        <div class="cap"><b>Library</b>Models and G-code, with 3D preview in the browser.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="arquitectura">
+  <div class="wrap">
+    <div class="eyebrow">Architecture</div>
+    <h2>One host, your whole machine network</h2>
+    <div class="arch">
+      <div class="imgwrap reveal"><button type="button" class="zoomable" data-full="../assets/img/network-diagram.jpg" aria-label="Enlarge image: NOPAL network diagram"><img src="../assets/img/network-diagram.jpg" alt="NOPAL network diagram" loading="lazy"><span class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></span></button></div>
+      <div class="reveal">
+        <p class="lead" style="margin-bottom:20px;">The NOPAL server (Python/FastAPI) runs on a Debian/Raspberry Pi OS/Ubuntu host, together with one Moonraker instance per Klipper printer. Each of the other brands speaks its own protocol directly with the machine (MQTT for Bambu Lab, WebSocket/SDCP for Elegoo, HTTP for FlashForge), and GRBL lasers/CNCs connect over WiFi (ESP3D/FluidNC) or USB/serial. Plugins are separate repositories, cloned and hot-loaded; TUNA-Screen talks to NOPAL through its own REST + WebSocket API, never directly to the hardware.</p>
+        <table class="ports">
+          <tr><th>Port</th><th>Service</th></tr>
+          <tr><td><span class="port-dot"></span><code>8420</code></td><td>NOPAL web interface (configurable with <code>NOPAL_PORT</code>)</td></tr>
+          <tr><td><span class="port-dot"></span><code>7125–7127…</code></td><td>One Moonraker instance per Klipper printer</td></tr>
+          <tr><td><span class="port-dot"></span>MQTT / WS / HTTP</td><td>Bambu Lab, Elegoo and FlashForge — direct to the machine, no extra port on the host</td></tr>
+          <tr><td><span class="port-dot"></span><code>8080</code></td><td>Crowsnest (camera streaming), if enabled</td></tr>
+          <tr><td><span class="port-dot"></span>Serial</td><td>GRBL laser/CNC boards over USB (<code>/dev/ttyUSB*</code>)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="instalacion">
+  <div class="wrap">
+    <div class="eyebrow">Installation</div>
+    <h2>Ready in a couple of minutes</h2>
+    <p class="lead">Requirements: Python 3.9+, a non-root Linux user with <code>sudo</code> access, and network access to your printers/lasers.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="stepnum">1</div>
+        <div><b>Clone the repository</b><p>Download the code onto your Linux host.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="stepnum">2</div>
+        <div><b>Run the installer</b><p><code>install.sh</code> creates the virtual environment, installs dependencies and sets up the systemd service.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="stepnum">3</div>
+        <div><b>Open NOPAL in your browser</b><p>The installer prints the local URL, on port 8420 by default.</p></div>
+      </div>
+    </div>
+    <div class="codebox reveal">
+      <div class="titlebar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span class="tabname">bash — installation</span>
+        <button class="copy" onclick="copyCode(this)"><svg class="ic" style="width:13px;height:13px;"><use href="#i-copy"/></svg>Copy</button>
+      </div>
+      <pre><span class="muted"># clone and install</span>
+git clone https://github.com/charlymigenes-ux/nopal.git ~/nopal
+cd ~/nopal
+./install.sh
+
+<span class="muted"># optional: use another port</span>
+NOPAL_PORT=9000 ./install.sh</pre>
+    </div>
+  </div>
+</section>
+
+<section class="docs" id="documentacion">
+  <div class="wrap">
+    <div class="eyebrow">Documentation</div>
+    <h2>Keep learning NOPAL</h2>
+    <p class="lead">Complete guides, in Spanish and English, to install, use and extend NOPAL.</p>
+    <div class="grid-docs">
+      <div class="dcard dcard-featured reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-globe"/></svg></div>
+        <h3>Official documentation</h3>
+        <p>User and administration guides, plugins, hardware, API reference and development, with search. It is updated along with the NOPAL code.</p>
+        <div class="dcard-actions">
+          <a class="btn btn-primary" href="https://charlymigenes-ux.github.io/nopal-docs/en/" target="_blank" rel="noopener">Open in English <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline" href="https://charlymigenes-ux.github.io/nopal-docs/" target="_blank" rel="noopener">Abrir en español</a>
+        </div>
+      </div>
+      <div class="dcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-download"/></svg></div>
+        <h3>User Manual</h3>
+        <p>Downloadable version of the user manual, in Spanish. The up-to-date reference is the official online documentation.</p>
+        <a class="btn btn-primary" href="../manual/NOPAL_Manual_Usuario.pdf" target="_blank">Download PDF</a>
+      </div>
+      <div class="dcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-globe"/></svg></div>
+        <h3>README (Español)</h3>
+        <p>Technical project overview, architecture, stack and installation, in Spanish, right in the repository.</p>
+        <a class="btn btn-outline" href="https://github.com/charlymigenes-ux/nopal/blob/main/README.es.md" target="_blank">View README.es.md</a>
+      </div>
+      <div class="dcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-github"/></svg></div>
+        <h3>README (English)</h3>
+        <p>Same project overview, architecture, stack and install steps, in English.</p>
+        <a class="btn btn-outline" href="https://github.com/charlymigenes-ux/nopal/blob/main/README.md" target="_blank">View README.md</a>
+      </div>
+      <div class="dcard reveal">
+        <div class="ficon"><svg class="ic"><use href="#i-phone"/></svg></div>
+        <h3>TUNA-Screen</h3>
+        <p>Companion Android app (Kotlin + Compose) to control NOPAL from a phone or a tablet mounted on a machine.</p>
+        <a class="btn btn-outline" href="https://github.com/charlymigenes-ux/TUNA-Screen" target="_blank">View repository</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="collab-cta">
+  <div class="wrap">
+    <div class="collab-banner reveal">
+      <div class="ct">
+        <div class="eyebrow">Help test NOPAL</div>
+        <h3>Do you have a machine, board or device we have not been able to test yet?</h3>
+        <p>Register it in the collaboration program: printers, laser/CNC, ESP32/Arduino boards, known faults, or hardware you can lend, donate or sell.</p>
+      </div>
+      <a class="btn btn-primary" href="../colabora/en/">I want to collaborate <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand"><span class="mark"><img src="../assets/img/logo-vertical.png" alt="" width="335" height="500"></span>NOPAL</div>
+        <p>Node Operation, Printer And Laser. Self-hosted dashboard for workshops with 3D printers, laser/CNC, plugins and an Android app on the local network.</p>
+      </div>
+      <div class="fcol">
+        <h4>Product</h4>
+        <a href="#caracteristicas">Features</a>
+        <a href="#capturas">Screenshots</a>
+        <a href="#arquitectura">Architecture</a>
+      </div>
+      <div class="fcol">
+        <h4>Resources</h4>
+        <a href="#instalacion">Installation</a>
+        <a href="../manual/NOPAL_Manual_Usuario.pdf" target="_blank">PDF manual (Spanish)</a>
+        <a href="https://github.com/charlymigenes-ux/nopal" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/charlymigenes-ux/TUNA-Screen" target="_blank" rel="noopener">TUNA-Screen</a>
+      </div>
+      <div class="fcol">
+        <h4>Legal</h4>
+        <a href="https://github.com/charlymigenes-ux/nopal/blob/main/LICENSE" target="_blank" rel="noopener">GPLv3 license</a>
+      </div>
+    </div>
+    <div class="sponsors">
+      <h4>Support the project</h4>
+      <div class="sponsor-btns">
+        <a class="btn btn-primary" href="https://ko-fi.com/nopal_dash" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cup"/></svg> Support on Ko-fi</a>
+        <a class="btn btn-green" href="https://www.paypal.com/donate/?hosted_button_id=WFK56JHFAR8TL" target="_blank" rel="noopener"><svg class="ic"><use href="#i-heart"/></svg> Donate with PayPal</a>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>NOPAL — Distributed under GNU GPL v3.0</span>
+      <span>made for self-hosted workshops</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <button type="button" class="close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+  <button type="button" class="lb-nav lb-prev" aria-label="Previous image"><svg class="ic"><use href="#i-arrow"/></svg></button>
+  <figure class="lb-card">
+    <img id="lightbox-img" src="" alt="">
+    <figcaption class="lb-cap" id="lightbox-cap" aria-live="polite"></figcaption>
+  </figure>
+  <button type="button" class="lb-nav lb-next" aria-label="Next image"><svg class="ic"><use href="#i-arrow"/></svg></button>
+</div>
+
+<script src="../assets/js/home.js?v=2"></script>
+
+</body>
+</html>
