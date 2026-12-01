@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOPAL — Node Operation, Printer And Laser</title>
-<meta name="description" content="Self-hosted control panel that brings 3D printers (Klipper, Marlin, Bambu Lab, Elegoo, FlashForge), GRBL laser/CNC, plugins and a companion Android app into a single dashboard.">
+<meta name="description" content="Self-hosted control panel that brings 3D printers (Klipper, Marlin), GRBL laser/CNC, plugins and a companion Android app into a single dashboard.">
 <meta name="theme-color" content="#fcf8f0">
 <link rel="alternate" hreflang="es" href="https://charlymigenes-ux.github.io/nopal/">
 <link rel="alternate" hreflang="en" href="https://charlymigenes-ux.github.io/nopal/en/">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/home.css?v=3">
+<link rel="stylesheet" href="../assets/css/home.css?v=compat1">
 <script src="../assets/js/tema.js?v=1"></script>
 </head>
 <body>
@@ -78,7 +78,7 @@
       <div class="hero-copy">
     <div class="status-pill"><span class="dot"></span> Live panel · printers, laser and CNC connected over the network</div>
     <h1>NOPAL<span>.</span></h1>
-    <p class="tagline">Node Operation, Printer And Laser — a self-hosted dashboard that unifies control of 3D printers from 5 brands, laser cutters and GRBL CNC routers, a plugin gallery and TUNA-Screen (its companion Android app), all in one place.</p>
+    <p class="tagline">Node Operation, Printer And Laser — a self-hosted dashboard that unifies control of 3D printers from multiple brands, laser cutters, CNC routers and GRBL drawing machines, a plugin gallery and TUNA-Screen (its companion Android app), all in one place.</p>
     <div class="badges">
       <span class="badge">GPLv3</span>
       <span class="badge">Python 3.9+</span>
@@ -103,8 +103,8 @@
     </div>
 
     <div class="stat-strip">
-      <div class="stat"><b>5</b><span>3D PRINTER BRANDS</span></div>
-      <div class="stat"><b>3</b><span>MACHINE TYPES</span></div>
+      <div class="stat"><b>Multi-brand</b><span>3D PRINTERS</span></div>
+      <div class="stat"><b>4</b><span>MACHINE TYPES</span></div>
       <div class="stat"><b>100%</b><span>SELF-HOSTED</span></div>
       <div class="stat"><b>ES/EN</b><span>BILINGUAL INTERFACE</span></div>
     </div>
@@ -115,7 +115,7 @@
   <div class="wrap">
     <div class="eyebrow">Features</div>
     <h2>Your whole workshop in a single panel</h2>
-    <p class="lead">3D printers from 5 brands, GRBL laser/CNC, a plugin gallery and your model library, in a single web app served from a host on your local network.</p>
+    <p class="lead">3D printers from multiple brands, GRBL laser/CNC, a plugin gallery and your model library, in a single web app served from a host on your local network.</p>
     <div class="bento">
       <div class="fcard big reveal">
         <button type="button" class="shot zoomable" data-full="../images/dashboard.png" aria-label="Enlarge image: Unified dashboard" style="background-image:url(../images/dashboard.png);"><span class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></span></button>
@@ -125,8 +125,8 @@
       </div>
       <div class="fcard reveal">
         <div class="ficon"><svg class="ic"><use href="#i-printer"/></svg></div>
-        <h3>3D printers — 5 brands, one interface</h3>
-        <p>Klipper/Moonraker, standalone Marlin, Bambu Lab, Elegoo and FlashForge: live temperatures, toolhead movement and a print queue with ETA. Each brand has its own driver, true to how that hardware talks.</p>
+        <h3>3D printers — multi-brand, one interface</h3>
+        <p>Klipper/Moonraker and standalone Marlin: live temperatures, toolhead movement and a print queue with ETA. Each brand has its own driver, true to how that hardware talks.</p>
       </div>
       <div class="fcard reveal">
         <div class="ficon"><svg class="ic"><use href="#i-laser"/></svg></div>
@@ -179,7 +179,7 @@
       </div>
       <div class="gitem reveal" data-full="../images/printers.png" tabindex="0" role="button" aria-label="Enlarge screenshot: 3D printers">
         <div class="thumb"><img src="../images/printers.png" alt="3D printer panel" loading="lazy"><div class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></div></div>
-        <div class="cap"><b>3D printers</b>Klipper, Marlin, Bambu Lab, Elegoo and FlashForge in a single panel.</div>
+        <div class="cap"><b>3D printers</b>Klipper and Marlin in a single panel.</div>
       </div>
       <div class="gitem reveal" data-full="../images/laser-cnc.png" tabindex="0" role="button" aria-label="Enlarge screenshot: Laser and CNC">
         <div class="thumb"><img src="../images/laser-cnc.png" alt="Laser and CNC panel" loading="lazy"><div class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></div></div>
@@ -220,12 +220,11 @@
     <div class="arch">
       <div class="imgwrap reveal"><button type="button" class="zoomable" data-full="../assets/img/network-diagram.jpg" aria-label="Enlarge image: NOPAL network diagram"><img src="../assets/img/network-diagram.jpg" alt="NOPAL network diagram" loading="lazy"><span class="zoom"><svg class="ic"><use href="#i-zoom"/></svg></span></button></div>
       <div class="reveal">
-        <p class="lead" style="margin-bottom:20px;">The NOPAL server (Python/FastAPI) runs on a Debian/Raspberry Pi OS/Ubuntu host, together with one Moonraker instance per Klipper printer. Each of the other brands speaks its own protocol directly with the machine (MQTT for Bambu Lab, WebSocket/SDCP for Elegoo, HTTP for FlashForge), and GRBL lasers/CNCs connect over WiFi (ESP3D/FluidNC) or USB/serial. Plugins are separate repositories, cloned and hot-loaded; TUNA-Screen talks to NOPAL through its own REST + WebSocket API, never directly to the hardware.</p>
+        <p class="lead" style="margin-bottom:20px;">The NOPAL server (Python/FastAPI) runs on a Debian/Raspberry Pi OS/Ubuntu host, together with one Moonraker instance per Klipper printer. GRBL lasers/CNCs connect over WiFi (ESP3D/FluidNC) or USB/serial. Plugins are separate repositories, cloned and hot-loaded; TUNA-Screen talks to NOPAL through its own REST + WebSocket API, never directly to the hardware.</p>
         <table class="ports">
           <tr><th>Port</th><th>Service</th></tr>
           <tr><td><span class="port-dot"></span><code>8420</code></td><td>NOPAL web interface (configurable with <code>NOPAL_PORT</code>)</td></tr>
           <tr><td><span class="port-dot"></span><code>7125–7127…</code></td><td>One Moonraker instance per Klipper printer</td></tr>
-          <tr><td><span class="port-dot"></span>MQTT / WS / HTTP</td><td>Bambu Lab, Elegoo and FlashForge — direct to the machine, no extra port on the host</td></tr>
           <tr><td><span class="port-dot"></span><code>8080</code></td><td>Crowsnest (camera streaming), if enabled</td></tr>
           <tr><td><span class="port-dot"></span>Serial</td><td>GRBL laser/CNC boards over USB (<code>/dev/ttyUSB*</code>)</td></tr>
         </table>
@@ -325,6 +324,95 @@ NOPAL_PORT=9000 ./install.sh</pre>
     </div>
   </div>
 </section>
+<!-- Compatibilidad confirmada -->
+<section class="medals">
+  <div class="wrap reveal">
+    <div class="medals-top">
+      <div>
+        <h2>Confirmed compatibility</h2>
+      </div>
+      <ul class="medal-legend" aria-label="Legend">
+        <li class="on"><i aria-hidden="true">&#10003;</i><span><b>Confirmed</b>Compatibility confirmed.</span></li>
+        <li class="part"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none"/><path d="M12 4a8 8 0 0 0 0 16Z" class="fill"/></svg></i><span><b>Basic models confirmed</b>The new generation, such as multi-toolhead, is pending.</span></li>
+        <li class="off"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span><b>To be confirmed</b>Not confirmed yet.</span></li>
+      </ul>
+    </div>
+    <div class="medal-group g-3d">
+      <h3>3D printing</h3>
+      <ul class="medal-grid">
+        <li class="medal on" style="--d:0.00s"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img klipper" src="../assets/img/compat/klipper.png" alt=""><i>&#10003;</i></span><b>Klipper</b><small>Confirmed</small></li>
+        <li class="medal on" style="--d:0.12s"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img marlin" src="../assets/img/compat/marlin.svg" alt=""><i>&#10003;</i></span><b>Marlin</b><small>Confirmed</small></li>
+        <li class="medal on" style="--d:0.24s"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img anet" src="../assets/img/compat/anet.png" alt=""><i>&#10003;</i></span><b>Anet</b><small>Confirmed</small></li>
+        <li class="medal part" style="--d:0.36s"><span class="medal-disc plate" aria-hidden="true"><svg class="medal-logo wide" viewBox="0 10 24 4"><path d="m3.215 10.33-1.772.01c-.785.029-1.42.737-1.443 1.613v.088c.018.903.69 1.629 1.51 1.629h1.705c.01 0 .02-.011.02-.024v-.603a.022.022 0 0 0-.02-.022H1.508c-.501 0-.92-.443-.928-1.001-.007-.569.405-1.034.912-1.034l1.723-.007c.01 0 .02-.01.02-.022v-.603c0-.013-.01-.024-.02-.024zm.412 0c-.011 0-.02.011-.02.024v3.292c0 .013.009.024.02.024h.54c.012 0 .02-.011.02-.024V11c0-.012.009-.021.02-.021h1.606c.168 0 .314.145.32.333.006.198-.137.36-.313.36l-1.533.002c-.018 0-.028.023-.016.037l1.75 1.95c.004.005.009.009.014.009H6.8c.017 0 .026-.025.014-.04L5.64 12.32h.183c.496 0 .898-.454.89-1.01-.006-.546-.416-.98-.905-.98h-2.18Zm4.873 0c-.827 0-1.5.75-1.5 1.67 0 .92.673 1.67 1.5 1.67h1.68c.01 0 .02-.011.02-.024v-.603c0-.012-.01-.022-.02-.022H8.5c-.404 0-.75-.292-.871-.697h2.55c.012 0 .02-.01.02-.023v-.604c0-.012-.008-.021-.02-.021h-2.55c.123-.405.468-.697.872-.697h1.68c.01 0 .02-.012.02-.024v-.601c0-.013-.01-.024-.02-.024zm3.709 0c-.013 0-.026.009-.033.024l-1.7 3.28c-.007.016 0 .036.016.036h.625a.02.02 0 0 0 .018-.012l1.056-2.045a.02.02 0 0 1 .036 0l.71 1.375c.008.015-.002.033-.017.033h-.928c-.007 0-.012.005-.015.012l-.313.602c-.008.015.002.033.018.033h2.242c.015 0 .025-.018.017-.033l-1.697-3.281a.041.041 0 0 0-.035-.024zm2.03.002c-.01 0-.02.01-.02.022v2.94c0 .207.15.376.336.376h2.148c.01 0 .022-.011.022-.024v-.603a.022.022 0 0 0-.022-.022H14.82A.022.022 0 0 1 14.8 13v-2.646c0-.013-.01-.022-.02-.022h-.54zm2.84 0c-.01 0-.02.01-.02.022v3.292c0 .013.01.024.02.024h.542c.01 0 .02-.011.02-.024v-3.292c0-.013-.01-.022-.02-.022h-.54zm.85 0c-.01 0-.02.01-.02.022v.601c0 .012.01.024.02.024h1.169c.01 0 .02.009.02.021v2.646c0 .013.01.022.02.022h.54c.01 0 .02-.01.02-.022V11a.02.02 0 0 1 .02-.021h1.172a.02.02 0 0 1 .015.007l1.018 1.354a.02.02 0 0 1 .004.014v1.292c0 .013.008.024.02.024h.54c.011 0 .02-.011.02-.024v-1.292c0-.006.003-.01.006-.014l1.482-1.97c.011-.016.001-.038-.016-.038h-.705a.02.02 0 0 0-.015.008l-1.026 1.363a.02.02 0 0 1-.03 0l-1.026-1.363a.02.02 0 0 0-.016-.008z"/></svg><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none"/><path d="M12 4a8 8 0 0 0 0 16Z" class="fill"/></svg></i></span><b>Creality</b><small>Basic models confirmed<span>New generation pending</span></small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><svg class="medal-logo" viewBox="0 0 24 24"><path d="m6.762.534 8.728 3.481 8.469 7.449-6.494-.631L6.762.534Zm10.72 10.463 6.518.581-7.826 8.749-8.649 3.139 9.957-12.469ZM6.592.601l10.699 10.331L7.355 23.44 0 12.465 6.592.601Z"/></svg><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>Anycubic</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img prusa" src="../assets/img/compat/prusa.png" alt=""><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>Prusa</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img sovol" src="../assets/img/compat/sovol.png" alt=""><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>Sovol</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img artillery" src="../assets/img/compat/artillery.png" alt=""><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>Artillery</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><svg class="medal-logo" viewBox="0 0 24 24"><path d="M12.662 24V8.959l8.535 3.369V24zm-9.859-.003v-7.521l8.534-3.371-.001 10.892zM2.803 0h8.533l.001 11.672-8.534 3.369zm9.859 0h8.535v10.892l-8.535-3.371z"/></svg><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>Bambu Lab</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><svg class="medal-logo" viewBox="0 0 24 24"><path d="M12.686 7.479c.54.829 1.032 1.665 1.476 2.505.64-1.217 1.849-2.086 3.328-2.086 2.217 0 3.826 1.954 3.826 4.102 0 2.149-1.609 4.102-3.826 4.102-.656 0-1.26-.171-1.784-.467l-.001-.001c-.635-.36-1.153-.905-1.509-1.553-.484-.804-.725-1.706-.991-2.657-.598-2.134-1.252-3.773-3.194-4.988-1.001-.626-2.196-.985-3.501-.985C2.815 5.451 0 8.323 0 12c0 3.727 2.761 6.549 6.51 6.549 1.955 0 3.639-.766 4.805-2.027-.543-.83-1.034-1.664-1.477-2.505-.641 1.217-1.849 2.085-3.328 2.085-2.218 0-3.827-1.953-3.827-4.102 0-2.148 1.609-4.102 3.827-4.102.655 0 1.26.171 1.783.469h.001c.635.36 1.154.904 1.509 1.553.574.951.807 2.041 1.144 3.188.555 1.89 1.285 3.339 3.002 4.432 1.008.642 2.217 1.009 3.541 1.009 3.694 0 6.51-2.872 6.51-6.549 0-3.727-2.76-6.549-6.51-6.549-1.954 0-3.64.766-4.804 2.028Z"/></svg><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>Elegoo</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><svg class="medal-logo" viewBox="0 0 24 24"><path d="m.025 12 11.98-12 11.97 12-11.97 12Zm14.544 2.672-2.574 2.584v5.916L23.177 11.97 11.995.76v5.136L9.402 8.53v6.123l5.157-5.196Z"/></svg><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>FlashForge</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><svg class="medal-logo" viewBox="0 0 24 24"><path d="M12 0 1.6078 6v12L12 24l10.3922-6V6L12.0001 0zM8.3242 5.3765h3L7.5 12.0001h-3l3.8241-6.6236zm6 0h3L9.676 18.6235h-3l7.6482-13.247zm2.176 6.6236h3l-3.8242 6.6235h-3L16.5 12z"/></svg><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>Voron</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img qidi" src="../assets/img/compat/qidi.png" alt=""><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>QIDI</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img snapmaker" src="../assets/img/compat/snapmaker.svg" alt=""><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>Snapmaker</b><small>To be confirmed</small></li>
+      </ul>
+    </div>
+    <div class="medal-group g-laser">
+      <h3>Laser, CNC and drawing</h3>
+      <ul class="medal-grid">
+        <li class="medal on" style="--d:0.48s"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img grbl" src="../assets/img/compat/grbl.svg" alt=""><i>&#10003;</i></span><b>GRBL</b><small>Confirmed</small></li>
+        <li class="medal on" style="--d:0.60s"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img fluidnc" src="../assets/img/compat/fluidnc.svg" alt=""><i>&#10003;</i></span><b>FluidNC</b><small>Confirmed</small></li>
+        <li class="medal on" style="--d:0.72s"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img twotrees" src="../assets/img/compat/twotrees.png" alt=""><i>&#10003;</i></span><b>TwoTrees</b><small>Confirmed</small></li>
+        <li class="medal on" style="--d:0.84s"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img sculpfun" src="../assets/img/compat/sculpfun.png" alt=""><i>&#10003;</i></span><b>Sculpfun</b><small>Confirmed</small></li>
+        <li class="medal on" style="--d:0.96s"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img atomstack" src="../assets/img/compat/atomstack.png" alt=""><i>&#10003;</i></span><b>Atomstack</b><small>Confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><em>xTool</em><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>xTool</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img ortur" src="../assets/img/compat/ortur.png" alt=""><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>Ortur</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img longer" src="../assets/img/compat/longer.png" alt=""><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>LONGER</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><em>Genmitsu</em><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>Genmitsu</b><small>To be confirmed</small></li>
+        <li class="medal off"><span class="medal-disc plate" aria-hidden="true"><img class="plate-img neje" src="../assets/img/compat/neje.jpg" alt=""><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>NEJE</b><small>To be confirmed</small></li>
+      </ul>
+    </div>
+    <div class="firmware-card">
+      <span class="firmware-mark" aria-hidden="true">M+X</span>
+      <div class="firmware-text">
+        <div class="eyebrow">Our firmware</div>
+        <h3>M+X: open firmware for laser, CNC and drawing</h3>
+        <p>We have our own version of the firmware for MKS DLC32 boards, developed from Makerbase's repository. It includes a redesigned touchscreen and its own web interface, in Spanish, English, Portuguese and Chinese. It is open source (GPLv3).</p>
+        <ul class="firmware-variants">
+          <li><a href="https://github.com/charlymigenes-ux/MKS-DLC32-FW-NOPAL" target="_blank" rel="noopener"><b>Laser</b><span>MKS LTS V1.1 of a 5 W TTS 55 PRO</span><small>Branch main</small></a></li>
+          <li><a href="https://github.com/charlymigenes-ux/MKS-DLC32-FW-NOPAL/tree/sculpfun" target="_blank" rel="noopener"><b>Sculpfun S30</b><span>Running on S30 Pro, Max and Ultra. No touchscreen</span><small>Branch sculpfun</small></a></li>
+          <li><a href="https://github.com/charlymigenes-ux/MKS-DLC32-FW-NOPAL/tree/plotter" target="_blank" rel="noopener"><b>Pen drawing</b><span>MKS DLC32 V2.0</span><small>Branch plotter</small></a></li>
+          <li><a href="https://github.com/charlymigenes-ux/MKS-DLC32-FW-NOPAL/tree/plotter-servo" target="_blank" rel="noopener"><b>Drawing with servo</b><span>MKS DLC32 V2.0 with a servo for the pen</span><small>Branch plotter-servo</small></a></li>
+        </ul>
+        <p class="firmware-note">Each version lives in its own branch: pick the one for your board. On other boards or versions, confirm compatibility before installing it and check the settings before moving the machine.</p>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/charlymigenes-ux/MKS-DLC32-FW-NOPAL" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> View our repository</a>
+    </div>
+    <div class="medal-pair">
+    <div class="medal-group g-host">
+      <h3>Where to install NOPAL</h3>
+      <ul class="medal-grid">
+        <li class="medal on" style="--d:1.08s"><span class="medal-disc" aria-hidden="true"><svg class="medal-logo" viewBox="0 0 24 24"><path d="m19.8955 10.8961-.1726-.3028c.0068-2.1746-1.0022-3.061-2.1788-3.7348.356-.0938.7237-.1711.8245-.6182.6118-.1566.7397-.4398.8011-.7398.16-.1066.6955-.4061.6394-.9211.2998-.2069.4669-.4725.3819-.8487.3222-.3515.407-.6419.2702-.9096.3868-.4805.2152-.7295.05-.9817.2897-.5254.0341-1.0887-.7758-.9944-.3221-.4733-1.0244-.3659-1.133-.3637-.1215-.1519-.2819-.2821-.7755-.219-.3197-.2851-.6771-.2364-1.0458-.0964-.4378-.3403-.7275-.0675-1.0584.0356-.53-.1706-.6513.0631-.9117.1583-.5781-.1203-.7538.1416-1.0309.4182l-.3224-.0063c-.8719.5061-1.305 1.5366-1.4585 2.0664-.1536-.5299-.5858-1.5604-1.4575-2.0664l-.3223.0063C9.942.5014 9.7663.2394 9.1883.3597 8.9279.2646 8.807.0309 8.2766.2015c-.2172-.0677-.417-.2084-.6522-.2012l.0004.0002C7.5017.0041 7.369.049 7.2185.166c-.3688-.1401-.7262-.1887-1.0459.0964-.4936-.0631-.654.0671-.7756.219C5.2887.4791 4.5862.3717 4.264.845c-.8096-.0943-1.0655.4691-.7756.9944-.1653.2521-.3366.5013.05.9819-.1367.2677-.0519.5581.2703.9096-.085.3763.0822.6418.3819.8487-.0561.515.4795.8144.6394.9211.0614.3001.1894.5832.8011.7398.1008.4472.4685.5244.8245.6183-1.1766.6737-2.1856 1.56-2.1788 3.7348l-.1724.3028c-1.3491.8082-2.5629 3.4056-.6648 5.5167.124.6609.3319 1.1355.5171 1.6609.2769 2.117 2.0841 3.1082 2.5608 3.2255.6984.524 1.4423 1.0212 2.449 1.3696.949.964 1.977 1.3314 3.0107 1.3308.0152 0 .0306.0002.0457 0 1.0337.0006 2.0618-.3668 3.0107-1.3308 1.0067-.3483 1.7506-.8456 2.4491-1.3696.4766-.1173 2.2838-1.1085 2.5607-3.2255.1851-.5253.3931-1 .517-1.6609 1.8981-2.1113.6843-4.7089-.6649-5.517zm-1.0386-.3715c-.0704.8759-4.6354-3.0504-3.8472-3.1808 2.1391-.3558 3.9191.896 3.8472 3.1808zm-2.0155 4.3649c-1.1481.7409-2.8025.2626-3.6953-1.0681-.8928-1.3306-.6858-3.0101.4623-3.7509 1.1481-.7409 2.8025-.2627 3.6953 1.068.8927 1.3307.6858 3.0101-.4623 3.751zM13.6591 1.3721c.0396.1967.0843.321.1354.3577.2537-.272.4611-.5506.7878-.8123.0011.1537-.0776.3205.1169.4425.1752-.2356.4119-.4459.7263-.6244-.1514.2611-.026.3404.0554.4486.24-.2059.4681-.4144.9109-.5759-.121.1474-.2902.2914-.1108.4607.2473-.1544.496-.3086 1.0833-.4183-.1323.1475-.4059.295-.2401.4426.3104-.1186.6539-.2047 1.034-.2546-.182.1496-.3337.2963-.1846.4122.3323-.1022.7899-.2398 1.2372-.1212l-.2832.2849c-.0314.0382.6623.0297 1.1202.0364-.167.2321-.3375.4562-.437.8548.0454.0459.2723.0204.4862 0-.2194.4618-.6004.5783-.6893.776.134.1015.32.075.5232.006-.158.3254-.4892.5484-.7509.8123.0662.047.1818.075.4555.0425-.2418.257-.5339.492-.8802.7032.0614.0708.2722.0681.4678.0727-.3136.3069-.7173.466-1.0955.6668.1885.1288.3234.0988.4678.097-.2676.2198-.7225.3342-1.1448.4668.0803.1249.1607.1589.3324.194-.447.2473-1.0873.1343-1.2679.2607.0435.1243.1665.2053.3139.2728-.7197.0418-2.6879-.0262-3.0652-1.5156.7367-.8094 2.0813-1.7593 4.394-2.934-1.7994.6022-3.4229 1.405-4.7817 2.5096-1.5978-.7436-.4965-2.6197.283-3.3645zm-1.6126 5.3718c1.1329-.0123 2.5356.8325 2.53 1.6286-.005.7027-.9851 1.2715-2.5213 1.2607-1.5043-.0177-2.5172-.7148-2.5137-1.3957.003-.5603 1.2282-1.5263 2.505-1.4936zm-5.7646-.6006c.1717-.0351.252-.0692.3323-.194-.4223-.1327-.8772-.247-1.1448-.4668.1444.0018.2792.0318.4678-.097-.3783-.2008-.782-.3599-1.0956-.6668.1955-.0048.4064-.002.4677-.0728-.3462-.2113-.6383-.4463-.8801-.7033.2738.0325.3893.0045.4555-.0425-.2617-.264-.593-.487-.7509-.8123.2032.069.3892.0954.5232-.006-.089-.1977-.47-.3142-.6894-.776.214.0204.4409.0459.4863 0-.0994-.3985-.2698-.6226-.4369-.8547.4579-.0067 1.1516.0018 1.1202-.0364l-.2831-.2849c.4472-.1186.9049.019 1.2371.1213.1492-.1159-.0026-.2626-.1847-.4123.3801.05.7236.1361 1.034.2547.1659-.1476-.1076-.2951-.24-.4426.5872.1097.8361.2639 1.0833.4183.1794-.1694.0103-.3133-.1108-.4607.4428.1615.6709.37.911.5759.0814-.1082.2068-.1875.0554-.4486.3143.1785.5511.3888.7263.6244.1945-.122.1159-.2888.1169-.4426.3267.2618.534.5404.7879.8124.0511-.0366.0959-.161.1354-.3577.7794.7448 1.8807 2.6208.2831 3.3646-1.3589-1.1039-2.9817-1.9064-4.78-2.5086 2.3115 1.174 3.6556 2.1239 4.392 2.9328-.3773 1.4895-2.3455 1.5575-3.0651 1.5157.1473-.0676.2703-.1485.3139-.2728-.1806-.1264-.8209-.0134-1.2679-.2607zm2.8175 1.1334c.7881.1304-3.7769 4.0567-3.8472 3.1809-.0719-2.2846 1.7079-3.5367 3.8472-3.1809zm-4.847 8.7567c-1.1094-.8789-1.4668-3.4529.5901-4.6097 1.2394-.3273.4184 5.051-.5901 4.6097zm4.2656 4.5989c-.6257.3719-2.1452.2187-3.2252-1.3095-.7283-1.2823-.6345-2.5872-.123-2.9705.7648-.4589 1.9464.1609 2.8559 1.2003.7923.9405 1.1536 2.5927.4923 3.0797zm-1.2415-5.6086c-1.1481-.7409-1.3551-2.4203-.4623-3.7511.8928-1.3307 2.5472-1.8089 3.6952-1.068 1.1481.7409 1.3551 2.4203.4623 3.7509-.8926 1.3308-2.5471 1.809-3.6952 1.0682zm4.7948 8.2279c-1.3763.0584-2.7258-1.1105-2.7081-1.5157-.0206-.594 1.6758-1.0578 2.782-1.0306 1.1131-.0479 2.6068.3531 2.6097.8851.0184.5166-1.3547 1.6838-2.6836 1.6612zm2.7584-5.8578c.0081 1.3899-1.226 2.5225-2.7562 2.5299-1.5302.0073-2.7773-1.1135-2.7854-2.5033v-.0265c-.008-1.3899 1.2259-2.5226 2.7562-2.5299 1.5302-.0073 2.7773 1.1134 2.7853 2.5033a.7794.7794 0 0 1 .0001.0265zm3.855 2.0029c-1.186 1.6208-2.7916 1.684-3.3896 1.2325-.6255-.5811-.148-2.3854.7094-3.3747v-.0003c.9812-1.0912 2.0302-1.8037 2.7609-1.2469.4919.4828.7805 2.3008-.0807 3.3894zm1.0724-3.4301c-1.0086.4413-1.8298-4.9372-.5901-4.61 2.0568 1.1569 1.6994 3.731.5901 4.61zm-.0256-8.3279h.2985v-.5304h.2986c.1502 0 .2053.0624.2262.2052.0152.1088.0113.2395.0477.3253h.2984c-.0533-.0763-.0515-.2358-.0571-.3213-.0097-.1373-.0513-.2796-.1977-.3176v-.0037c.1502-.061.2149-.1807.2149-.341 0-.2048-.1539-.3738-.3974-.3738h-.732v1.3573zm.2985-1.1255h.3269c.1333 0 .2054.0573.2054.188 0 .1369-.0721.1942-.2054.1942H20.03v-.3822zm-1.0337.4633c0 .7009.5682 1.2694 1.2695 1.2694s1.2695-.5684 1.2695-1.2694c0-.7013-.5683-1.2697-1.2695-1.2697-.7013 0-1.2695.5684-1.2695 1.2697zm2.3275 0c0 .5845-.4737 1.058-1.058 1.058s-1.058-.4735-1.058-1.058c0-.5849.4737-1.058 1.058-1.058s1.058.4731 1.058 1.058z"/></svg><i>&#10003;</i></span><b>Raspberry Pi</b><small>Confirmed</small></li>
+        <li class="medal on" style="--d:1.20s"><span class="medal-disc" aria-hidden="true"><svg class="medal-logo" viewBox="0 0 24 24"><path d="M13.88 12.685c-.4 0 .08.2.601.28.14-.1.27-.22.39-.33a3.001 3.001 0 01-.99.05m2.14-.53c.23-.33.4-.69.47-1.06-.06.27-.2.5-.33.73-.75.47-.07-.27 0-.56-.8 1.01-.11.6-.14.89m.781-2.05c.05-.721-.14-.501-.2-.221.07.04.13.5.2.22M12.38.31c.2.04.45.07.42.12.23-.05.28-.1-.43-.12m.43.12l-.15.03.14-.01V.43m6.633 9.944c.02.64-.2.95-.38 1.5l-.35.181c-.28.54.03.35-.17.78-.44.39-1.34 1.22-1.62 1.301-.201 0 .14-.25.19-.34-.591.4-.481.6-1.371.85l-.03-.06c-2.221 1.04-5.303-1.02-5.253-3.842-.03.17-.07.13-.12.2a3.551 3.552 0 012.001-3.501 3.361 3.362 0 013.732.48 3.341 3.342 0 00-2.721-1.3c-1.18.01-2.281.76-2.651 1.57-.6.38-.67 1.47-.93 1.661-.361 2.601.66 3.722 2.38 5.042.27.19.08.21.12.35a4.702 4.702 0 01-1.53-1.16c.23.33.47.66.8.91-.55-.18-1.27-1.3-1.48-1.35.93 1.66 3.78 2.921 5.261 2.3a6.203 6.203 0 01-2.33-.28c-.33-.16-.77-.51-.7-.57a5.802 5.803 0 005.902-.84c.44-.35.93-.94 1.07-.95-.2.32.04.16-.12.44.44-.72-.2-.3.46-1.24l.24.33c-.09-.6.74-1.321.66-2.262.19-.3.2.3 0 .97.29-.74.08-.85.15-1.46.08.2.18.42.23.63-.18-.7.2-1.2.28-1.6-.09-.05-.28.3-.32-.53 0-.37.1-.2.14-.28-.08-.05-.26-.32-.38-.861.08-.13.22.33.34.34-.08-.42-.2-.75-.2-1.08-.34-.68-.12.1-.4-.3-.34-1.091.3-.25.34-.74.54.77.84 1.96.981 2.46-.1-.6-.28-1.2-.49-1.76.16.07-.26-1.241.21-.37A7.823 7.824 0 0017.702 1.6c.18.17.42.39.33.42-.75-.45-.62-.48-.73-.67-.61-.25-.65.02-1.06 0C15.082.73 14.862.8 13.8.4l.05.23c-.77-.25-.9.1-1.73 0-.05-.04.27-.14.53-.18-.741.1-.701-.14-1.431.03.17-.13.36-.21.55-.32-.6.04-1.44.35-1.18.07C9.6.68 7.847 1.3 6.867 2.22L6.838 2c-.45.54-1.96 1.611-2.08 2.311l-.131.03c-.23.4-.38.85-.57 1.261-.3.52-.45.2-.4.28-.6 1.22-.9 2.251-1.16 3.102.18.27 0 1.65.07 2.76-.3 5.463 3.84 10.776 8.363 12.006.67.23 1.65.23 2.49.25-.99-.28-1.12-.15-2.08-.49-.7-.32-.85-.7-1.34-1.13l.2.35c-.971-.34-.57-.42-1.361-.67l.21-.27c-.31-.03-.83-.53-.97-.81l-.34.01c-.41-.501-.63-.871-.61-1.161l-.111.2c-.13-.21-1.52-1.901-.8-1.511-.13-.12-.31-.2-.5-.55l.14-.17c-.35-.44-.64-1.02-.62-1.2.2.24.32.3.45.33-.88-2.172-.93-.12-1.601-2.202l.15-.02c-.1-.16-.18-.34-.26-.51l.06-.6c-.63-.74-.18-3.102-.09-4.402.07-.54.53-1.1.88-1.981l-.21-.04c.4-.71 2.341-2.872 3.241-2.761.43-.55-.09 0-.18-.14.96-.991 1.26-.7 1.901-.88.7-.401-.6.16-.27-.151 1.2-.3.85-.7 2.421-.85.16.1-.39.14-.52.26 1-.49 3.151-.37 4.562.27 1.63.77 3.461 3.011 3.531 5.132l.08.02c-.04.85.13 1.821-.17 2.711l.2-.42M9.54 13.236l-.05.28c.26.35.47.73.8 1.01-.24-.47-.42-.66-.75-1.3m.62-.02c-.14-.15-.22-.34-.31-.52.08.32.26.6.43.88l-.12-.36m10.945-2.382l-.07.15c-.1.76-.34 1.511-.69 2.212.4-.73.65-1.541.75-2.362M12.45.12c.27-.1.66-.05.95-.12-.37.03-.74.05-1.1.1l.15.02M3.006 5.142c.07.57-.43.8.11.42.3-.66-.11-.18-.1-.42m-.64 2.661c.12-.39.15-.62.2-.84-.35.44-.17.53-.2.83"/></svg><i>&#10003;</i></span><b>Debian</b><small>Confirmed</small></li>
+        <li class="medal on" style="--d:1.32s"><span class="medal-disc" aria-hidden="true"><svg class="medal-logo" viewBox="0 0 24 24"><path d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></svg><i>&#10003;</i></span><b>Ubuntu</b><small>Confirmed</small></li>
+        <li class="medal off"><span class="medal-disc" aria-hidden="true"><svg class="medal-logo" viewBox="0 0 24 24"><path d="M18.087 6.146c-.3 0-.607.017-.907.069-2.532.367-4.23 2.239-5.18 3.674-.95-1.435-2.648-3.307-5.18-3.674a6.49 6.49 0 0 0-.907-.069C2.648 6.146 0 8.77 0 12s2.656 5.854 5.913 5.854c.3 0 .607-.017.916-.069 2.531-.376 4.23-2.247 5.18-3.683.949 1.436 2.647 3.307 5.18 3.683.299.043.607.069.915.069C21.344 17.854 24 15.23 24 12s-2.656-5.854-5.913-5.854zM6.53 15.734a3.837 3.837 0 0 1-.625.043c-2.148 0-3.889-1.7-3.889-3.777 0-2.085 1.749-3.777 3.898-3.777.208 0 .416.017.624.043 2.39.35 3.847 2.768 4.347 3.734-.508.974-1.974 3.384-4.355 3.734zm11.558.043c-.208 0-.416-.017-.624-.043-2.39-.35-3.856-2.768-4.347-3.734.491-.966 1.957-3.384 4.347-3.734.208-.026.416-.043.624-.043 2.149 0 3.89 1.7 3.89 3.777 0 2.085-1.75 3.777-3.89 3.777zm1.65-4.404v1.134h-1.205v1.182h-1.156v-1.182H16.17v-1.134h1.206V10.19h1.156v1.183h1.206zM4.246 12.498H7.82v-1.125H4.245v1.125z"/></svg><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span><b>Arduino UNO Q</b><small>To be confirmed</small></li>
+      </ul>
+    </div>
+    <div class="medal-group g-acc">
+      <h3>Boards for accessories</h3>
+      <ul class="medal-grid">
+        <li class="medal on" style="--d:1.44s"><span class="medal-disc" aria-hidden="true"><svg class="medal-logo" viewBox="0 0 24 24"><path d="M18.087 6.146c-.3 0-.607.017-.907.069-2.532.367-4.23 2.239-5.18 3.674-.95-1.435-2.648-3.307-5.18-3.674a6.49 6.49 0 0 0-.907-.069C2.648 6.146 0 8.77 0 12s2.656 5.854 5.913 5.854c.3 0 .607-.017.916-.069 2.531-.376 4.23-2.247 5.18-3.683.949 1.436 2.647 3.307 5.18 3.683.299.043.607.069.915.069C21.344 17.854 24 15.23 24 12s-2.656-5.854-5.913-5.854zM6.53 15.734a3.837 3.837 0 0 1-.625.043c-2.148 0-3.889-1.7-3.889-3.777 0-2.085 1.749-3.777 3.898-3.777.208 0 .416.017.624.043 2.39.35 3.847 2.768 4.347 3.734-.508.974-1.974 3.384-4.355 3.734zm11.558.043c-.208 0-.416-.017-.624-.043-2.39-.35-3.856-2.768-4.347-3.734.491-.966 1.957-3.384 4.347-3.734.208-.026.416-.043.624-.043 2.149 0 3.89 1.7 3.89 3.777 0 2.085-1.75 3.777-3.89 3.777zm1.65-4.404v1.134h-1.205v1.182h-1.156v-1.182H16.17v-1.134h1.206V10.19h1.156v1.183h1.206zM4.246 12.498H7.82v-1.125H4.245v1.125z"/></svg><i>&#10003;</i></span><b>Arduino</b><small>Confirmed</small></li>
+        <li class="medal on" style="--d:1.56s"><span class="medal-disc" aria-hidden="true"><svg class="medal-logo" viewBox="0 0 24 24"><path d="M12.926 19.324a7.6 7.6 0 00-2.983-6.754 7.44 7.44 0 00-3.828-1.554.697.697 0 01-.606-.731.674.674 0 01.743-.617 8.97 8.97 0 018 9.805 7.828 7.828 0 01-.298 1.542l1.989.56a11.039 11.039 0 001.714-.651 12.159 12.159 0 00.217-2.343A12.57 12.57 0 007.212 6.171a5.53 5.53 0 00-2 0 4.354 4.354 0 00-2.16 1.337 4.274 4.274 0 001.909 6.856 9.896 9.896 0 001.074.195 4.011 4.011 0 013.337 3.954 3.965 3.965 0 01-.64 2.16l1.371.88a10.182 10.182 0 002.057.342 7.52 7.52 0 00.754-2.628m.16 4.73A13.073 13.073 0 01.001 10.983 12.982 12.982 0 013.83 1.737l.743.697a12.067 12.067 0 000 17.141 12.067 12.067 0 0017.141 0l.697.697a12.97 12.97 0 01-9.336 3.726M24 10.993A10.993 10.993 0 0012.949 0c-.389 0-.766 0-1.143.057l-.252.732a18.912 18.912 0 0111.588 11.576l.731-.263c0-.366.069-.732.069-1.143m-1.269 5.165A17.53 17.53 0 007.818 1.27a11.119 11.119 0 00-2.457 1.77v1.635A13.919 13.919 0 0119.268 18.57h1.634a11.713 11.713 0 001.771-2.446M7.92 17.884a1.691 1.691 0 11-1.69-1.691 1.691 1.691 0 011.69 1.691"/></svg><i>&#10003;</i></span><b>ESP32</b><small>Confirmed</small></li>
+      </ul>
+    </div>
+    </div>
+    <div class="medals-notice">
+      <h3>Trademark notice</h3>
+      <p>NOPAL is an independent, open source project. We do not sell equipment, and we have no commercial relationship, affiliation or sponsorship with the companies and projects mentioned. Their names, trademarks and logos belong to their respective owners and are shown only to identify equipment and systems.</p>
+      <p>The compatibility shown is what we or our community have confirmed. It is not a certification by the manufacturers and may vary with the model, firmware or modifications of each machine.</p>
+    </div>
+    <p class="medals-credit">Klipper logo: <a href="https://github.com/Klipper3d/klipper" target="_blank" rel="noopener">Klipper</a> project. Marlin logo: Ahmet Cem Turan / <a href="https://github.com/MarlinFirmware/Marlin" target="_blank" rel="noopener">MarlinFirmware</a>, CC BY-NC-SA, cropped. GRBL and FluidNC logos: their project repositories. Prusa, Sovol, Artillery, QIDI, Snapmaker, TwoTrees, Sculpfun, Atomstack, Ortur, LONGER and NEJE: their official websites. Other icons: Simple Icons.</p>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -346,6 +434,7 @@ NOPAL_PORT=9000 ./install.sh</pre>
         <a href="../manual/NOPAL_Manual_Usuario.pdf" target="_blank">PDF manual (Spanish)</a>
         <a href="https://github.com/charlymigenes-ux/nopal" target="_blank" rel="noopener">Repository</a>
         <a href="https://github.com/charlymigenes-ux/TUNA-Screen" target="_blank" rel="noopener">TUNA-Screen</a>
+        <a href="https://github.com/charlymigenes-ux/MKS-DLC32-FW-NOPAL" target="_blank" rel="noopener">M+X firmware (MKS DLC32)</a>
       </div>
       <div class="fcol">
         <h4>Legal</h4>
@@ -376,7 +465,7 @@ NOPAL_PORT=9000 ./install.sh</pre>
   <button type="button" class="lb-nav lb-next" aria-label="Next image"><svg class="ic"><use href="#i-arrow"/></svg></button>
 </div>
 
-<script src="../assets/js/home.js?v=2"></script>
+<script src="../assets/js/home.js?v=3"></script>
 
 </body>
 </html>
