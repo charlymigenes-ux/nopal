@@ -447,3 +447,92 @@ def test_un_campo_nulo_de_una_version_anterior_no_pisa_el_valor_por_omision():
         json.dump(crudo, f)
 
     assert ai_config_service.get_config()["actions_enabled"] is False
+
+
+# --------------------------------------------------------------------------
+# Probar conexión: una clave guardada solo viaja a la dirección donde se guardó
+# --------------------------------------------------------------------------
+
+ACTIVA = {**LAN, "api_key": "clave-de-la-activa"}
+INACTIVA = {**OTRA, "api_key": "clave-de-la-inactiva"}
+
+
+@pytest.fixture
+def pruebas_enviadas(monkeypatch):
+    """Sustituye al proveedor y anota con qué dirección y clave se habría probado."""
+    from backend.api import ai as ai_api
+
+    enviadas = []
+
+    class _Proveedor:
+        def __init__(self, config):
+            self.config = config
+
+        async def test_connection(self):
+            enviadas.append((self.config["base_url"], self.config["api_key"]))
+            return {"ok": True, "models": []}
+
+    monkeypatch.setattr(ai_api, "get_provider", _Proveedor)
+    return enviadas
+
+
+def _formulario(entrada, **cambios):
+    """Lo que manda el navegador sin tocar el campo de la clave."""
+    return {"base_url": entrada["base_url"], "model": entrada["model"],
+            "api_key": ai_config_service.API_KEY_UNCHANGED, **cambios}
+
+
+def test_probar_una_ia_inactiva_usa_su_propia_clave(client, as_admin, pruebas_enviadas):
+    ai_config_service.create_provider(ACTIVA)
+    inactiva = ai_config_service.create_provider(INACTIVA)
+
+    respuesta = client.post("/api/ai/test", json=_formulario(INACTIVA, id=inactiva["id"]))
+
+    assert respuesta.status_code == 200
+    assert pruebas_enviadas == [(INACTIVA["base_url"], "clave-de-la-inactiva")]
+
+
+def test_probar_la_ia_activa_sigue_usando_su_clave(client, as_admin, pruebas_enviadas):
+    activa = ai_config_service.create_provider(ACTIVA)
+
+    # La barra final no cuenta como otra dirección.
+    respuesta = client.post("/api/ai/test", json=_formulario(
+        ACTIVA, id=activa["id"], base_url=ACTIVA["base_url"] + "/"))
+
+    assert respuesta.status_code == 200
+    assert pruebas_enviadas == [(ACTIVA["base_url"], "clave-de-la-activa")]
+
+
+@pytest.mark.parametrize("con_id", [True, False])
+def test_la_clave_guardada_no_viaja_a_otra_direccion(client, as_admin, pruebas_enviadas, con_id):
+    """Cambiar de proveedor en el formulario sin reescribir la clave. Sin `id`
+    es lo que manda una página abierta desde antes de este arreglo."""
+    activa = ai_config_service.create_provider(ACTIVA)
+    cuerpo = _formulario(ACTIVA, base_url=OTRA["base_url"])
+    if con_id:
+        cuerpo["id"] = activa["id"]
+
+    respuesta = client.post("/api/ai/test", json=cuerpo)
+
+    assert respuesta.status_code == 400
+    assert "otra dirección" in respuesta.json()["detail"]
+    assert pruebas_enviadas == []
+
+
+def test_probar_con_un_id_que_ya_no_existe_no_usa_ninguna_clave(client, as_admin, pruebas_enviadas):
+    ai_config_service.create_provider(ACTIVA)
+
+    respuesta = client.post("/api/ai/test", json=_formulario(ACTIVA, id="borrada"))
+
+    assert respuesta.status_code == 400
+    assert pruebas_enviadas == []
+
+
+def test_una_clave_recien_escrita_se_prueba_tal_cual(client, as_admin, pruebas_enviadas):
+    activa = ai_config_service.create_provider(ACTIVA)
+
+    respuesta = client.post("/api/ai/test", json=_formulario(
+        ACTIVA, id=activa["id"], base_url=OTRA["base_url"], api_key="clave-nueva"))
+
+    assert respuesta.status_code == 200
+    assert pruebas_enviadas == [(OTRA["base_url"], "clave-nueva")]

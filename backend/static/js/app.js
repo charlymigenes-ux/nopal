@@ -26734,10 +26734,12 @@ async function testAiConnection() {
     try {
         // Se manda el formulario tal como está para poder probar ANTES de
         // guardar, que es lo que uno quiere al configurar por primera vez.
+        // El id dice de qué IA es la clave guardada: la que se edita puede no
+        // ser la activa.
         const result = await aiFetchJson('/api/ai/test', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(aiReadConfigForm()),
+            body: JSON.stringify({ ...aiReadConfigForm(), id: aiEditingId }),
         });
         if (!result.ok) {
             aiShowTestResult(result.error || t('aiTestFailed'), 'error');
