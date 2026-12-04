@@ -540,6 +540,33 @@ def list_providers() -> Dict[str, Any]:
     }
 
 
+def saved_api_key_for_test(provider_id: Optional[str], base_url: str) -> str:
+    """Clave guardada que "Probar conexión" puede reutilizar.
+
+    Es la de la IA que se está probando (`provider_id`), no la de la activa:
+    el formulario puede estar editando otra. Y solo sirve para la dirección
+    donde se guardó; si cambió, mandarla le entregaría la clave de un
+    proveedor a otro. Sin `provider_id` (una página abierta desde antes de
+    que se enviara) se toma la activa, con la misma condición.
+    """
+    store = _read_store()
+    if not provider_id or provider_id == store["active_id"]:
+        # La efectiva: las variables de entorno aplican solo a la activa.
+        guardada = get_config()
+    else:
+        guardada = next((p for p in store["providers"] if p["id"] == provider_id), None)
+        if guardada is None:
+            raise AIConfigError("Esa IA guardada ya no existe")
+
+    clave = guardada.get("api_key") or ""
+    if not clave:
+        return ""
+    if str(guardada.get("base_url") or "").strip().rstrip("/") != str(base_url or "").strip().rstrip("/"):
+        raise AIConfigError(
+            "La clave guardada es de otra dirección. Escribe la clave de este servidor para probar la conexión.")
+    return clave
+
+
 def create_provider(data: Dict[str, Any]) -> Dict[str, Any]:
     """Agrega una IA al registro. La primera que se agrega queda activa."""
     store = _read_store()

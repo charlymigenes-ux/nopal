@@ -102,7 +102,8 @@ async def test_ai_connection_endpoint(
         if config:
             candidate = dict(config)
             if candidate.get("api_key") == ai_config_service.API_KEY_UNCHANGED:
-                candidate["api_key"] = ai_config_service.get_config().get("api_key", "")
+                candidate["api_key"] = ai_config_service.saved_api_key_for_test(
+                    candidate.get("id"), candidate.get("base_url"))
             # Se valida aunque no se guarde: probar no debe ser una puerta
             # trasera para saltarse el bloqueo de endpoints públicos.
             candidate["enabled"] = True
