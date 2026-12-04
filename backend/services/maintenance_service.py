@@ -19,6 +19,11 @@ tiene sentido gastar una llamada a la IA esa seguido. El refresco corre en
 segundo plano (asyncio.create_task) para no demorar la respuesta del
 resumen mientras se espera al modelo -- el summary siempre devuelve el
 último valor cacheado (o None si todavía no se calculó ninguno).
+
+Si la llamada falla no se reintenta en el sondeo siguiente: se espera
+MAINTENANCE_RETRY_BASE_SECONDS, el doble tras cada fallo seguido, hasta la
+vida del caché (o lo que pida el proveedor, si es más). Reintentar en cada
+sondeo agota la cuota y no deja que se recupere.
 """
 
 import asyncio
@@ -32,9 +37,13 @@ from backend.services.ai_provider import AIProviderError, get_provider
 logger = logging.getLogger(__name__)
 
 MAINTENANCE_CACHE_TTL_SECONDS = 6 * 3600
+MAINTENANCE_RETRY_BASE_SECONDS = 15 * 60
 
 _cache: Dict[str, Any] = {"result": None, "computed_at": None}
 _refresh_in_progress = False
+# Fallos seguidos y hora (time.monotonic) antes de la cual no se reintenta.
+_failures = 0
+_retry_at: Optional[float] = None
 
 _NO_SIGNAL_ANSWER = "sin datos suficientes"
 
@@ -101,15 +110,27 @@ async def _ask_ai_for_candidate(alert_items: List[Dict[str, Any]], jobs: List[Di
     return text if len(text) <= 240 else text[:237] + "…"
 
 
+def _wait_after_failure(retry_after: Optional[float] = None) -> None:
+    """Anota un fallo y fija cuándo se puede volver a intentar."""
+    global _failures, _retry_at
+    _failures += 1
+    wait = min(MAINTENANCE_RETRY_BASE_SECONDS * 2 ** min(_failures - 1, 10), MAINTENANCE_CACHE_TTL_SECONDS)
+    _retry_at = time.monotonic() + max(wait, retry_after or 0)
+
+
 async def _refresh_cache(alert_items: List[Dict[str, Any]], jobs: List[Dict[str, Any]], devices_online: int, devices_total: int) -> None:
-    global _refresh_in_progress
+    global _refresh_in_progress, _failures, _retry_at
     try:
         result = await _ask_ai_for_candidate(alert_items, jobs, devices_online, devices_total)
         _cache["result"] = result
         _cache["computed_at"] = time.monotonic()
+        _failures = 0
+        _retry_at = None
     except AIProviderError as exc:
+        _wait_after_failure(exc.retry_after)
         logger.info(f"[mantenimiento] la IA no respondió, se conserva la sugerencia anterior: {exc}")
     except Exception:
+        _wait_after_failure()
         logger.exception("[mantenimiento] fallo inesperado calculando la sugerencia de la IA")
     finally:
         _refresh_in_progress = False
@@ -124,6 +145,8 @@ async def maybe_refresh(alert_items: List[Dict[str, Any]], jobs: List[Dict[str, 
     if not ai_config_service.get_config().get("enabled"):
         return
     if _refresh_in_progress:
+        return
+    if _retry_at is not None and time.monotonic() < _retry_at:
         return
     # computed_at es None hasta el primer cálculo real -- comparar
     # directo contra time.monotonic() (que NO arranca en 0, arranca desde

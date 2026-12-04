@@ -1,4 +1,5 @@
 import time
+from types import SimpleNamespace
 
 import pytest
 
@@ -11,10 +12,14 @@ def reset_cache():
     maintenance_service._cache["result"] = None
     maintenance_service._cache["computed_at"] = None
     maintenance_service._refresh_in_progress = False
+    maintenance_service._failures = 0
+    maintenance_service._retry_at = None
     yield
     maintenance_service._cache["result"] = None
     maintenance_service._cache["computed_at"] = None
     maintenance_service._refresh_in_progress = False
+    maintenance_service._failures = 0
+    maintenance_service._retry_at = None
 
 
 class TestGetCachedSuggestion:
@@ -158,3 +163,84 @@ class TestRefreshCache:
 
         assert maintenance_service._cache["result"] == "anterior"
         assert maintenance_service._refresh_in_progress is False
+
+
+class TestEsperaTrasUnFallo:
+    """El panel llama a maybe_refresh cada pocos segundos: un fallo de la IA no
+    puede convertirse en una llamada por sondeo (así se agotaba la cuota)."""
+
+    @pytest.fixture
+    def taller(self, monkeypatch):
+        """Reloj manual, proveedor que se puede hacer fallar y un `sondear()`
+        que equivale a una vuelta del panel."""
+        estado = SimpleNamespace(ahora=1000.0, llamadas=0, error=AIProviderError("429"))
+
+        class _FakeProvider:
+            async def chat(self, messages):
+                estado.llamadas += 1
+                if estado.error:
+                    raise estado.error
+                return {"content": "Revisar nopal-i3."}
+
+        tareas = []
+        monkeypatch.setattr(maintenance_service, "get_provider", lambda config: _FakeProvider())
+        monkeypatch.setattr(ai_config_service, "get_config", lambda: {"enabled": True})
+        monkeypatch.setattr(maintenance_service, "time", SimpleNamespace(monotonic=lambda: estado.ahora))
+        monkeypatch.setattr(maintenance_service.asyncio, "create_task", tareas.append)
+
+        async def sondear(segundos_despues=0):
+            estado.ahora += segundos_despues
+            await maintenance_service.maybe_refresh([], [], 5, 5)
+            while tareas:
+                await tareas.pop()
+            return estado.llamadas
+
+        estado.sondear = sondear
+        return estado
+
+    async def test_los_sondeos_siguientes_no_vuelven_a_llamar(self, taller):
+        assert await taller.sondear() == 1
+        for _ in range(20):
+            await taller.sondear(5)
+        assert taller.llamadas == 1
+
+    async def test_reintenta_pasada_la_espera_y_cada_vez_espera_el_doble(self, taller):
+        base = maintenance_service.MAINTENANCE_RETRY_BASE_SECONDS
+        await taller.sondear()
+        assert await taller.sondear(base - 1) == 1
+        assert await taller.sondear(1) == 2
+        assert await taller.sondear(base * 2 - 1) == 2
+        assert await taller.sondear(1) == 3
+
+    async def test_la_espera_tiene_tope_en_la_vida_del_cache(self, taller):
+        await taller.sondear()
+        for _ in range(12):
+            antes = taller.llamadas
+            assert await taller.sondear(maintenance_service.MAINTENANCE_CACHE_TTL_SECONDS) == antes + 1
+
+    async def test_respeta_una_espera_mayor_pedida_por_el_proveedor(self, taller):
+        pedida = maintenance_service.MAINTENANCE_RETRY_BASE_SECONDS * 3
+        taller.error = AIProviderError("429", retry_after=pedida)
+        await taller.sondear()
+        assert await taller.sondear(pedida - 1) == 1
+        assert await taller.sondear(1) == 2
+
+    async def test_un_error_inesperado_tambien_espera(self, taller):
+        taller.error = RuntimeError("algo raro")
+        await taller.sondear()
+        assert await taller.sondear(5) == 1
+
+    async def test_un_exito_reinicia_la_espera(self, taller):
+        base = maintenance_service.MAINTENANCE_RETRY_BASE_SECONDS
+        await taller.sondear()
+        await taller.sondear(base)
+        taller.error = None
+        await taller.sondear(base * 2)
+        assert maintenance_service.get_cached_suggestion() == "Revisar nopal-i3."
+
+        # Vence el caché y vuelve a fallar: la espera empieza de nuevo en la base.
+        taller.error = AIProviderError("429")
+        await taller.sondear(maintenance_service.MAINTENANCE_CACHE_TTL_SECONDS)
+        antes = taller.llamadas
+        assert await taller.sondear(base) == antes + 1
+        assert maintenance_service.get_cached_suggestion() == "Revisar nopal-i3."
