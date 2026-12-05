@@ -52,14 +52,13 @@ normalizado en vez de generar su propio HTML.
 
 ### Estado real de la migración
 
-**Klipper y láser/CNC están migradas.** `klipperDeviceModel()` y
-`laserDeviceModel()` → `deviceCardHtml()`. Las otras tres siguen con su
-marcado viejo (verifica con
-`grep -n 'printer-card\[data-marlin-device\]\|elegoo-id\|flashforge-id\|bambu-id' app.js`
+**Klipper, Marlin y láser/CNC están migradas.** `klipperDeviceModel()`,
+`marlinDeviceModel()` y `laserDeviceModel()` → `deviceCardHtml()`. Las otras
+tres siguen con su marcado viejo (verifica con
+`grep -n 'data-elegoo-id\|data-flashforge-id\|data-bambu-id' app.js`
 por si esto ya avanzó desde que se escribió este archivo):
 
 ```
-Marlin
 Elegoo
 FlashForge
 Bambu
@@ -69,7 +68,7 @@ El usuario ya vio y aprobó la ficha de Klipper en su forma final (fichas
 color crema, imagen grande/miniatura según estado, panel de temperaturas
 con iconos grandes, visor de cámara como interruptor con palomita, olas
 térmicas). El siguiente paso natural es repetir el mismo patrón para
-Marlin, Elegoo, FlashForge y Bambu.
+Elegoo, FlashForge y Bambu.
 
 **Láser/CNC** (`laserDeviceModel()`, junto a `klipperDeviceModel()` en
 `app.js`) comparte el mismo estado GRBL — `getLaserVisualState()` — para
