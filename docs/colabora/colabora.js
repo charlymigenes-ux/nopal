@@ -36,10 +36,13 @@
   }[LANG];
 
   /* ==================================================
-     DESTINO DE LOS ENVÍOS
-     1) Servidor del proyecto (Tailscale Funnel).
-     2) Respaldo: Supabase, proyecto "NOPAL Colab". La clave publishable es
-        segura en el cliente: RLS solo permite INSERT con consent = true.
+     DESTINO DE LOS ENVÍOS (doble escritura)
+     1) Servidor del proyecto (Tailscale Funnel): copia local del Home Lab.
+        Si no responde o falla, no se pierde nada: es informativo.
+     2) Supabase, proyecto "NOPAL Colab": SIEMPRE se escribe aquí, porque es
+        la fuente que consulta el panel interno (collab-admin.html). La clave
+        publishable es segura en el cliente: RLS solo permite INSERT con
+        consent = true.
      Ambos reciben el mismo JSON, con las columnas de public.collaborations.
      ================================================== */
   const PRIMARY_ENDPOINT = "https://klippers.tail3e0a7c.ts.net/registros";
@@ -72,13 +75,15 @@
   }
 
   async function send(row) {
-    let res = null;
-    try { res = await post(PRIMARY_ENDPOINT, {}, row); } catch (e) { /* sin conexión o tardó demasiado */ }
-    // 409: ese id ya quedó guardado en un intento anterior.
-    if (res && (res.ok || res.status === 409)) return;
-    // Un rechazo deliberado del servidor no se salta usando el respaldo.
-    if (res && res.status < 500 && res.status !== 404) throw httpError(res.status);
+    // 1) Home Lab (funnel). Es opcional: si falla, aborta o no tiene CORS,
+    //    seguimos igual porque Supabase guarda la copia buena. 409 = id ya
+    //    guardado en un intento anterior, cuenta como OK.
+    try {
+      const res = await post(PRIMARY_ENDPOINT, {}, row);
+      if (res && !res.ok && res.status !== 409) console.warn("[NOPAL Colabora] Home Lab respondió HTTP " + res.status);
+    } catch (e) { /* sin conexión, timeout o CORS bloqueado: se ignora */ }
 
+    // 2) Supabase: escritura obligatoria. Si esto falla, sí es un error real.
     const backup = await post(BACKUP_ENDPOINT, {
       "apikey": BACKUP_KEY,
       "Authorization": "Bearer " + BACKUP_KEY,
