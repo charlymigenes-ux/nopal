@@ -330,7 +330,7 @@ NOPAL es libre y de código abierto, y así se queda. Si te ahorra tiempo en tu 
 [![Apoyar en Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=fff)](https://ko-fi.com/nopal_dash)
 [![Donar con PayPal](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=fff)](https://www.paypal.com/donate/?hosted_button_id=WFK56JHFAR8TL)
 
-Lo que se recaude va a hardware para pruebas de compatibilidad — las placas y máquinas que NOPAL todavía no puede soportar porque nadie tiene una para probar. También puedes ayudar sin gastar nada [registrando el equipo que ya tienes](https://charlymigenes-ux.github.io/nopal/colabora/).
+Lo que se recaude va a hardware para pruebas de compatibilidad — las placas y máquinas que NOPAL todavía no puede soportar porque nadie tiene una para probar. También puedes ayudar sin gastar nada [registrando el equipo que ya tienes](https://nopal.world/colabora/).
 
 ---
 
