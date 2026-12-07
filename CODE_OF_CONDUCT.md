@@ -22,7 +22,7 @@ This applies to all NOPAL spaces: the GitHub repository (issues, PRs, discussion
 
 ## Enforcement
 
-Report unacceptable behavior by opening a private report via GitHub, or by contacting the maintainer directly through the contact methods listed on the [NOPAL site](https://charlymigenes-ux.github.io/nopal/). Reports will be reviewed and may result in a warning, temporary ban, or permanent ban from project spaces, at the maintainer's discretion.
+Report unacceptable behavior by opening a private report via GitHub, or by contacting the maintainer directly through the contact methods listed on the [NOPAL site](https://nopal.world/). Reports will be reviewed and may result in a warning, temporary ban, or permanent ban from project spaces, at the maintainer's discretion.
 
 ## Attribution
 

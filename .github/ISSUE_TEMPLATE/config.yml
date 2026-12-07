@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/charlymigenes-ux/nopal/security/advisories/new
     about: Please report security issues privately here, not as a public issue.
   - name: Register hardware to test
-    url: https://charlymigenes-ux.github.io/nopal/colabora/
+    url: https://nopal.world/colabora/
     about: Have a machine/board NOPAL doesn't support yet? Register it here instead of opening an issue.
