@@ -24447,3 +24447,50 @@ body.light .gcode-preview-card { background-color: color-mix(in srgb, var(--card
 .wallpaper-pill:hover:not(:disabled), .wallpaper-pill:focus-visible { border-color: var(--accent-fill); color: var(--text-strong); outline: none; }
 .wallpaper-pill.active { background: color-mix(in srgb, var(--accent-fill) 22%, transparent); border-color: var(--accent-fill); color: var(--text-strong); }
 .wallpaper-pill:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Integración Home Assistant — lista de entidades en el modal de accesorios */
+.accessory-ha-scanning {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    color: var(--text-soft);
+}
+.accessory-ha-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-control);
+    border-top-color: var(--accent-fill);
+    border-radius: 50%;
+    animation: accessoryHaSpin .8s linear infinite;
+    flex: none;
+}
+@keyframes accessoryHaSpin { to { transform: rotate(360deg); } }
+#accessory-ha-entities {
+    max-height: 180px;
+    overflow-y: auto;
+    border: 1px solid var(--border-control);
+    border-radius: 8px;
+    padding: 4px 8px;
+    margin: 4px 0 8px;
+    background: var(--surface-sunken);
+}
+.accessory-ha-entity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    cursor: pointer;
+}
+.accessory-ha-entity input[type="checkbox"] { flex: none; }
+.accessory-ha-entity-id {
+    color: var(--text-muted);
+    font-size: 0.85em;
+    margin-left: auto;
+}
+.accessory-ha-entity-state {
+    color: var(--text-muted);
+    font-size: 0.8em;
+    min-width: 3em;
+    text-align: right;
+}

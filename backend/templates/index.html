@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>try { if (localStorage.getItem('nopalBootScreen') === 'off') document.documentElement.classList.add('boot-off'); } catch (e) { /* sin localStorage: se muestra */ }</script>
-    <link rel="stylesheet" href="/static/css/style.css?v=387">
+    <link rel="stylesheet" href="/static/css/style.css?v=388">
     <link rel="stylesheet" href="/static/css/guided-printer-setup.css?v=1">
 </head>
 <body>
@@ -5144,11 +5144,11 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
             </div>
             <h2 data-i18n="accessoryAddTitle">Agregar accesorio</h2>
-            <div class="usb-classify-name-field">
+            <div class="usb-classify-name-field" id="accessory-name-field">
                 <label for="accessory-name-input" data-i18n="accessoryNameLabel">Nombre</label>
                 <input type="text" id="accessory-name-input" autocomplete="off">
             </div>
-            <div class="usb-classify-name-field">
+            <div class="usb-classify-name-field" id="accessory-kind-field">
                 <label for="accessory-kind-select" data-i18n="accessoryKindLabel">Tipo</label>
                 <select id="accessory-kind-select">
                     <option value="extractor" data-i18n="accessoryKindExtractor">Extractor</option>
@@ -5189,17 +5189,35 @@
                 </div>
             </div>
             <div id="accessory-config-ha" hidden>
-                <div class="usb-classify-name-field">
-                    <label for="accessory-ha-base-url" data-i18n="accessoryHaBaseUrl">URL base de Home Assistant</label>
-                    <input type="text" id="accessory-ha-base-url" autocomplete="off" placeholder="http://homeassistant.local:8123">
+                <div id="accessory-ha-connect" hidden>
+                    <div class="usb-classify-name-field">
+                        <label for="accessory-ha-base-url" data-i18n="accessoryHaBaseUrl">URL base de Home Assistant</label>
+                        <input type="text" id="accessory-ha-base-url" autocomplete="off" placeholder="http://homeassistant.local:8123">
+                    </div>
+                    <div class="usb-classify-name-field">
+                        <label for="accessory-ha-token" data-i18n="accessoryHaToken">Token de acceso</label>
+                        <input type="password" id="accessory-ha-token" autocomplete="off">
+                    </div>
+                    <div class="usb-classify-scan-grid">
+                        <button type="button" class="btn-file-action" id="accessory-ha-save-connection" data-i18n="accessoryHaConnect">Conectar</button>
+                    </div>
+                    <p class="laser-card-subtitle" id="accessory-ha-connect-error"></p>
                 </div>
-                <div class="usb-classify-name-field">
-                    <label for="accessory-ha-token" data-i18n="accessoryHaToken">Token de acceso</label>
-                    <input type="password" id="accessory-ha-token" autocomplete="off">
-                </div>
-                <div class="usb-classify-name-field">
-                    <label for="accessory-ha-entity-id" data-i18n="accessoryHaEntityId">Entity ID</label>
-                    <input type="text" id="accessory-ha-entity-id" autocomplete="off" placeholder="switch.extractor_taller">
+                <div id="accessory-ha-scan" hidden>
+                    <div id="accessory-ha-scanning">
+                        <span class="accessory-ha-spinner"></span>
+                        <span data-i18n="accessoryHaScanning">Buscando dispositivos…</span>
+                    </div>
+                    <div id="accessory-ha-result" hidden>
+                        <p class="laser-card-subtitle" id="accessory-ha-count"></p>
+                        <div id="accessory-ha-entities"></div>
+                        <div class="usb-classify-scan-grid">
+                            <button type="button" class="btn-file-action" id="accessory-ha-bulk-add" data-i18n="accessoryHaBulkAdd">Agregar seleccionadas</button>
+                            <button type="button" class="btn-file-action" id="accessory-ha-rescan" data-i18n="accessoryHaRescan">Volver a buscar</button>
+                            <button type="button" class="btn-file-action btn-file-action-danger" id="accessory-ha-forget" data-i18n="accessoryHaForgetConnection">Olvidar conexión</button>
+                        </div>
+                    </div>
+                    <p class="laser-card-subtitle" id="accessory-ha-scan-error"></p>
                 </div>
             </div>
             <div id="accessory-config-arduino" hidden>
@@ -5951,7 +5969,7 @@
     <script src="/static/js/STLLoader.js?v=3"></script>
     <script src="/static/js/job-viewer.js?v=5"></script>
     <script src="/static/js/3MFLoader.js?v=2"></script>
-    <script src="/static/js/translations.js?v=69"></script>
+    <script src="/static/js/translations.js?v=70"></script>
     <script src="/static/js/translations-pt-BR.js?v=9"></script>
     <script src="/static/js/translations-fr.js?v=9"></script>
     <script src="/static/js/translations-de.js?v=9"></script>

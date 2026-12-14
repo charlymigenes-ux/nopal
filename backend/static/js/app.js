@@ -12966,6 +12966,16 @@ const accessoryDriverSwitch = createOptionSwitch('accessory-driver-switch', valu
     document.getElementById('accessory-config-ha').hidden = value !== 'home_assistant';
     document.getElementById('accessory-config-arduino').hidden = value !== 'arduino';
     if (value === 'arduino') updateAccessoryArduinoConfigUI();
+    // Home Assistant no usa el alta manual (nombre/tipo/botón Agregar): al
+    // elegirlo se escanea solo, o se pide la conexión la primera vez.
+    const isHa = value === 'home_assistant';
+    const nameField = document.getElementById('accessory-name-field');
+    const kindField = document.getElementById('accessory-kind-field');
+    const saveBtn = document.getElementById('accessory-save-btn');
+    if (nameField) nameField.hidden = isHa;
+    if (kindField) kindField.hidden = isHa;
+    if (saveBtn) saveBtn.hidden = isHa;
+    if (isHa) onAccessoryHaSelected();
 });
 
 // "Escenas activas" (macros de 2+ acciones) y "Acciones rápidas" (escenas
@@ -13439,6 +13449,158 @@ function updateAccessoryArduinoConfigUI() {
     relaySelect.disabled = false;
 }
 
+// ── Integración Home Assistant ──
+// El driver "home_assistant" delega el on/off en la API REST de HA. La
+// conexión (base_url + token) se guarda UNA vez en el servidor. Al elegir el
+// driver se pide solo si aún no está guardada y, después, se escanean las
+// entidades solas ("Buscando dispositivos…" → "N dispositivos encontrados").
+// Sin formulario manual de entity_id: se eligen de la lista.
+
+let accessoryHaConnectionConfigured = false;
+
+function haEl(id) { return document.getElementById(id); }
+
+function setAccessoryHaConnectError(text) {
+    const el = haEl('accessory-ha-connect-error');
+    if (el) el.textContent = text || '';
+}
+
+function setAccessoryHaScanError(text) {
+    const el = haEl('accessory-ha-scan-error');
+    if (el) el.textContent = text || '';
+}
+
+async function loadAccessoryHaConnection() {
+    try {
+        const response = await fetch('/api/accessories/home-assistant/connection');
+        const data = await response.json();
+        accessoryHaConnectionConfigured = !!data.configured;
+        if (data.configured && data.base_url) {
+            const base = haEl('accessory-ha-base-url');
+            if (base) base.value = data.base_url;
+        }
+    } catch (error) {
+        accessoryHaConnectionConfigured = false;
+    }
+}
+
+function renderAccessoryHaEntities(entities) {
+    const container = haEl('accessory-ha-entities');
+    if (!container) return;
+    if (!entities.length) {
+        container.innerHTML = `<p class="laser-card-subtitle">${t('accessoryHaNoEntities')}</p>`;
+        return;
+    }
+    container.innerHTML = entities.map((entity) => `
+        <label class="accessory-ha-entity">
+            <input type="checkbox" data-entity-id="${escapeHtml(entity.entity_id)}" checked>
+            <span>${escapeHtml(entity.name)}</span>
+            <span class="accessory-ha-entity-id">${escapeHtml(entity.entity_id)}</span>
+            <span class="accessory-ha-entity-state">${escapeHtml(String(entity.state ?? ''))}</span>
+        </label>`).join('');
+}
+
+async function startAccessoryHaScan() {
+    const scanning = haEl('accessory-ha-scanning');
+    const result = haEl('accessory-ha-result');
+    if (scanning) scanning.hidden = false;
+    if (result) result.hidden = true;
+    setAccessoryHaScanError('');
+    try {
+        const response = await fetch('/api/accessories/home-assistant/entities');
+        const data = await response.json();
+        if (scanning) scanning.hidden = true;
+        if (!response.ok) {
+            setAccessoryHaScanError(data.detail || t('accessoryHaListError'));
+            return;
+        }
+        const entities = data.entities || [];
+        renderAccessoryHaEntities(entities);
+        const count = haEl('accessory-ha-count');
+        if (count) count.textContent = `${entities.length} ${t('accessoryHaFound')}`;
+        if (result) result.hidden = false;
+    } catch (error) {
+        console.error(error);
+        if (scanning) scanning.hidden = true;
+        setAccessoryHaScanError(t('accessoryHaListError'));
+    }
+}
+
+async function onAccessoryHaSelected() {
+    await loadAccessoryHaConnection();
+    const connect = haEl('accessory-ha-connect');
+    const scan = haEl('accessory-ha-scan');
+    if (!connect || !scan) return;
+    if (accessoryHaConnectionConfigured) {
+        connect.hidden = true;
+        scan.hidden = false;
+        startAccessoryHaScan();
+    } else {
+        scan.hidden = true;
+        connect.hidden = false;
+    }
+}
+
+async function connectAccessoryHa() {
+    const baseUrl = (haEl('accessory-ha-base-url')?.value || '').trim();
+    const token = (haEl('accessory-ha-token')?.value || '').trim();
+    if (!baseUrl || !token) { setAccessoryHaConnectError(t('accessoryHaNeedCredentials')); return; }
+    try {
+        const body = new URLSearchParams();
+        body.set('base_url', baseUrl);
+        body.set('token', token);
+        const response = await fetch('/api/accessories/home-assistant/connection', { method: 'POST', body });
+        if (!response.ok) {
+            const err = await response.json().catch(() => ({}));
+            setAccessoryHaConnectError(err.detail || t('accessoryHaSaveError'));
+            return;
+        }
+        accessoryHaConnectionConfigured = true;
+        setAccessoryHaConnectError('');
+        onAccessoryHaSelected();
+    } catch (error) {
+        console.error(error);
+        setAccessoryHaConnectError(t('accessoryHaSaveError'));
+    }
+}
+
+async function forgetAccessoryHaConnection() {
+    try {
+        await fetch('/api/accessories/home-assistant/connection', { method: 'DELETE' });
+        accessoryHaConnectionConfigured = false;
+        const base = haEl('accessory-ha-base-url');
+        if (base) base.value = '';
+        const token = haEl('accessory-ha-token');
+        if (token) token.value = '';
+        onAccessoryHaSelected();
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+async function addSelectedAccessoryHaEntities() {
+    const checked = [...document.querySelectorAll('#accessory-ha-entities input[type="checkbox"]:checked')]
+        .map((el) => el.dataset.entityId)
+        .filter(Boolean);
+    if (!checked.length) { setAccessoryHaScanError(t('accessoryHaSelectOne')); return; }
+    try {
+        const body = new URLSearchParams();
+        body.set('entries', JSON.stringify(checked.map((id) => ({ entity_id: id }))));
+        const response = await fetch('/api/accessories/home-assistant/bulk', { method: 'POST', body });
+        if (!response.ok) {
+            const err = await response.json().catch(() => ({}));
+            setAccessoryHaScanError(err.detail || t('accessoryHaSaveError'));
+            return;
+        }
+        showToast(t('accessoryHaAdded'));
+        closeAccessoryModal();
+        loadSettingsAccessoriesList();
+    } catch (error) {
+        console.error(error);
+        setAccessoryHaScanError(t('accessoryHaSaveError'));
+    }
+}
+
 // arduinoPrefill (opcional): { device, location, chip, relays, relay } — viene de
 // la lista de placas detectadas (ver renderAccessoryArduinoDiscoverList) cuando el
 // alta se hace desde ahí en vez del botón genérico "Agregar accesorio".
@@ -13451,7 +13613,17 @@ function openAccessoryModal(arduinoPrefill) {
     document.getElementById('accessory-relay-status-text').value = '';
     document.getElementById('accessory-ha-base-url').value = '';
     document.getElementById('accessory-ha-token').value = '';
-    document.getElementById('accessory-ha-entity-id').value = '';
+    const haEntities = document.getElementById('accessory-ha-entities');
+    if (haEntities) haEntities.innerHTML = '';
+    const haCount = document.getElementById('accessory-ha-count');
+    if (haCount) haCount.textContent = '';
+    const haResult = document.getElementById('accessory-ha-result');
+    if (haResult) haResult.hidden = true;
+    const haScanning = document.getElementById('accessory-ha-scanning');
+    if (haScanning) haScanning.hidden = false;
+    setAccessoryHaConnectError('');
+    setAccessoryHaScanError('');
+    accessoryHaConnectionConfigured = false;
     accessoryArduinoTarget = arduinoPrefill
         ? {
             device: arduinoPrefill.device,
@@ -13485,13 +13657,7 @@ document.getElementById('accessory-save-btn')?.addEventListener('click', async (
     const driver = accessoryDriverSwitch.getValue() || 'http_relay';
 
     let config = {};
-    if (driver === 'home_assistant') {
-        config = {
-            base_url: document.getElementById('accessory-ha-base-url').value.trim(),
-            token: document.getElementById('accessory-ha-token').value.trim(),
-            entity_id: document.getElementById('accessory-ha-entity-id').value.trim(),
-        };
-    } else if (driver === 'arduino') {
+    if (driver === 'arduino') {
         const relaySelect = document.getElementById('accessory-arduino-relay-select');
         const relay = relaySelect ? parseInt(relaySelect.value, 10) : NaN;
         if (!accessoryArduinoTarget || !accessoryArduinoTarget.device || !relay) {
@@ -13530,6 +13696,11 @@ document.getElementById('accessory-save-btn')?.addEventListener('click', async (
         showToast(t('accessorySaveError'));
     }
 });
+
+document.getElementById('accessory-ha-save-connection')?.addEventListener('click', connectAccessoryHa);
+document.getElementById('accessory-ha-bulk-add')?.addEventListener('click', addSelectedAccessoryHaEntities);
+document.getElementById('accessory-ha-rescan')?.addEventListener('click', startAccessoryHaScan);
+document.getElementById('accessory-ha-forget')?.addEventListener('click', forgetAccessoryHaConnection);
 
 let usbClassifyTarget = null;
 
