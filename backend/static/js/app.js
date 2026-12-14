@@ -7633,6 +7633,21 @@ const PRINTER_STATE_IMAGES = {
     heating: '/static/img/printer_atencion.png',
 };
 
+// Renders del equipo REAL, por marca y modelo, para no mostrar siempre la
+// máquina genérica. La clave es el `model` que reporta la impresora (para
+// FlashForge sale del PID del discovery/`/detail`, ver _MODEL_BY_PID), así que
+// un modelo no listado acá —o que todavía no se pudo resolver— cae solo al
+// juego genérico sin ningún if extra. Mismas claves que PRINTER_STATE_IMAGES.
+const FLASHFORGE_MODEL_IMAGES = {
+    'Adventurer 5M': {
+        idle: '/static/img/flashforge_5m_ready.png',
+        printing: '/static/img/flashforge_5m_ready.png',
+        heating: '/static/img/flashforge_5m_atencion.png',
+        paused: '/static/img/flashforge_5m_atencion.png',
+        error: '/static/img/flashforge_5m_alert.png',
+    },
+};
+
 function getPrinterVisualState(stateValue, isOnline) {
     if (stateValue === 'printing') return 'printing';
     if (stateValue === 'paused') return 'paused';
@@ -7651,8 +7666,9 @@ function getPrinterEffectiveStateValue(printer) {
     return (printer.state || printer.printer_info?.state || '').toString().toLowerCase();
 }
 
-function printerIllustrationImg(visualState) {
-    return `<img src="${PRINTER_STATE_IMAGES[visualState]}" alt="" loading="lazy">`;
+function printerIllustrationImg(visualState, imageSet) {
+    const src = (imageSet && imageSet[visualState]) || PRINTER_STATE_IMAGES[visualState];
+    return `<img src="${src}" alt="" loading="lazy">`;
 }
 
 const PRINTER_STATUS_SORT_ORDER = { printing: 0, paused: 1, error: 2, idle: 3 };
@@ -20577,6 +20593,8 @@ function flashforgePrinterCardHtml(printer) {
     // — se pisa por "idle" solo para elegir la imagen, el resto de la tarjeta
     // sigue mostrando el estado real sin conexión.
     const illustrationState = visualState === 'offline' ? 'idle' : visualState;
+    // Render del equipo real si el modelo está mapeado; si no, el genérico.
+    const modelImages = FLASHFORGE_MODEL_IMAGES[printer.model] || null;
 
     const temps = printer.temps || {};
     const extruder = temps.extruder || {};
@@ -20614,7 +20632,7 @@ function flashforgePrinterCardHtml(printer) {
             </div>
 
             <div class="printer-illustration printer-illustration-${illustrationState}">
-                ${printerIllustrationImg(illustrationState)}
+                ${printerIllustrationImg(illustrationState, modelImages)}
             </div>
 
             ${isOnline ? `

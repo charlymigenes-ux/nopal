@@ -166,7 +166,7 @@ def _active_jobs(
             jobs.append({
                 "machine_type": "printer",
                 "device_type": "elegoo",
-                "device_id": printer.get("mainboard_id"),
+                "device_id": printer.get("id"),
                 "name": printer.get("name"),
                 "filename": job.get("filename"),
                 "state": job.get("state"),
@@ -182,7 +182,7 @@ def _active_jobs(
             jobs.append({
                 "machine_type": "printer",
                 "device_type": "flashforge",
-                "device_id": printer.get("serial_number"),
+                "device_id": printer.get("id"),
                 "name": printer.get("name"),
                 "filename": job.get("filename"),
                 "state": job.get("state"),

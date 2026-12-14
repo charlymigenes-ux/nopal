@@ -126,24 +126,24 @@ async def _collect_machines() -> List[Dict[str, Any]]:
 
     for printer in elegoo:
         machines.append({
-            "id": f"elegoo:{printer.get('mainboard_id')}",
+            "id": f"elegoo:{printer.get('id')}",
             "name": printer.get("name"),
             "kind": "printer",
             "brand": "elegoo",
             "online": bool(printer.get("online")),
-            "state": printer.get("state"),
+            "state": (printer.get("job") or {}).get("state"),
             "job": printer.get("job") or None,
             "details": printer,
         })
 
     for printer in flashforge:
         machines.append({
-            "id": f"flashforge:{printer.get('serial_number')}",
+            "id": f"flashforge:{printer.get('id')}",
             "name": printer.get("name"),
             "kind": "printer",
             "brand": "flashforge",
             "online": bool(printer.get("online")),
-            "state": printer.get("state"),
+            "state": (printer.get("job") or {}).get("state"),
             "job": printer.get("job") or None,
             "details": printer,
         })

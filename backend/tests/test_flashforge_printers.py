@@ -1,4 +1,9 @@
+import asyncio
+import struct
+
 import backend.api.flashforge_printers as flashforge_printers_api
+import backend.services.ai_tools as ai_tools
+import backend.services.dashboard_service as dashboard_service
 import backend.services.flashforge_service as flashforge_service
 
 
@@ -144,3 +149,84 @@ class TestFlashforgeOtherBrandsUnaffected:
         client.post("/api/flashforge/printers", data={"ip": "192.168.1.60", "serial_number": "FF-ISOLATION", "check_code": "0", "name": "N"})
         assert bambu_service._load_registry() == []
         assert elegoo_service._load_registry() == []
+
+
+# ── Parsers: casos medidos contra la Adventurer 5M con firmware 5.2.0 ──
+
+class TestFlashforgeParsePid:
+    def test_plain_integer_is_decimal_not_hex(self):
+        # El firmware 5.2.0 manda /detail "pid": 35 (int). int(str(35), 16) = 53.
+        assert flashforge_service._parse_pid(35) == 35
+        assert flashforge_service._parse_pid(38) == 38
+
+    def test_hex_string_still_parsed_as_hex(self):
+        assert flashforge_service._parse_pid("0024") == 36
+
+    def test_resolves_model_for_live_printer(self):
+        pid = flashforge_service._parse_pid(35)
+        assert flashforge_service._MODEL_BY_PID.get(pid) == "Adventurer 5M"
+
+    def test_none_and_garbage(self):
+        assert flashforge_service._parse_pid(None) is None
+        assert flashforge_service._parse_pid("zzz") is None
+
+
+def _discovery_packet(connect_mode, serial=b"SNTEST0001"):
+    return struct.pack(
+        ">128s4xHHHHHHBB128s2x",
+        b"Adventurer 5M", 8899, 0, 35, 0, 0x5A02, 8898,
+        connect_mode, 0, serial,
+    )
+
+
+class TestFlashforgeDiscoveryConnectMode:
+    def test_lan_only_when_connect_mode_is_zero(self):
+        parsed = flashforge_service._parse_discovery_packet(_discovery_packet(0), "192.168.0.107")
+        assert parsed["lan_only"] is True
+
+    def test_cloud_mode_is_not_lan_only(self):
+        parsed = flashforge_service._parse_discovery_packet(_discovery_packet(1), "192.168.0.107")
+        assert parsed["lan_only"] is False
+
+
+# ── Identidad del trabajo: los normalizadores exponen "id", no "serial_number"/"mainboard_id" ──
+
+def _normalized_payload(ident):
+    return {
+        "id": ident,
+        "name": "N",
+        "model": "Adventurer 5M",
+        "ip": "192.168.0.107",
+        "online": True,
+        "status": "online",
+        "temps": {"extruder": {"current": 200, "target": 200},
+                  "heater_bed": {"current": 60, "target": 60}},
+        "job": {"state": "printing", "filename": "x.gcode", "progress": 5,
+                "current_layer": 1, "total_layer": 5},
+    }
+
+
+class TestFlashforgeActiveJobIdentity:
+    def test_active_jobs_links_flashforge_and_elegoo_by_id(self):
+        flashforge = _normalized_payload("FF-SERIAL")
+        elegoo = _normalized_payload("EL-MAINBOARD")
+        jobs = dashboard_service._active_jobs([], [elegoo], [flashforge], [], [], [], [], [])
+        by_type = {job["device_type"]: job["device_id"] for job in jobs}
+        assert by_type["flashforge"] == "FF-SERIAL"
+        assert by_type["elegoo"] == "EL-MAINBOARD"
+
+    def test_collect_machines_uses_id_and_job_state(self, monkeypatch):
+        async def _no_lasers():
+            return []
+
+        monkeypatch.setattr(ai_tools, "get_all_printers_status", lambda: [])
+        monkeypatch.setattr(ai_tools, "get_marlin_printers", lambda: [])
+        monkeypatch.setattr(ai_tools, "get_flashforge_printers", lambda: [_normalized_payload("FF-SERIAL")])
+        monkeypatch.setattr(ai_tools, "get_bambu_printers", lambda: [])
+        monkeypatch.setattr(ai_tools, "get_registered_lasers_status", _no_lasers)
+        monkeypatch.setattr(ai_tools, "get_elegoo_printers", lambda: [])
+
+        machines = asyncio.run(ai_tools._collect_machines())
+        flashforge = next(m for m in machines if m["brand"] == "flashforge")
+        assert flashforge["id"] == "flashforge:FF-SERIAL"
+        assert flashforge["state"] == "printing"

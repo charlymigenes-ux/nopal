@@ -92,10 +92,14 @@ def _find_entry(serial_number: str) -> Optional[Dict[str, Any]]:
 
 
 def _parse_pid(raw: Any) -> Optional[int]:
-    """El pid de /detail viene como string hexadecimal ("0024"), pero se tolera
-    también un int llano por si una versión de firmware lo manda distinto."""
+    """El pid de /detail viene como string hexadecimal ("0024") en unas
+    versiones de firmware y como entero llano (35 en la Adventurer 5M con
+    5.2.0) en otras. Un int ya viene en decimal: interpretarlo como hex daba
+    53 en vez de 35 y dejaba el modelo sin resolver."""
     if raw is None:
         return None
+    if isinstance(raw, int):
+        return raw
     try:
         return int(str(raw), 16)
     except ValueError:
@@ -138,7 +142,14 @@ def _parse_discovery_packet(data: bytes, ip: str) -> Optional[Dict[str, Any]]:
         "name": name.split(b"\x00", 1)[0].decode("utf-8", errors="ignore").strip() or serial_number,
         "model": _MODEL_BY_PID.get(pid, ""),
         "http_port": http_port or HTTP_PORT,
-        "lan_only": bool(lan_mode),
+        # Connect Mode: 0 = solo LAN (nube apagada), 1 = modo nube, según
+        # Discovery-Protocol.md. bool(lan_mode) lo invertía.
+        # Ojo: en la Adventurer 5M con 5.2.0 este byte NO es estable -- medido
+        # 0 antes de un apagado y 1 después, con la impresora sin vincular a
+        # FlashCloud (flashRegisterCode vacío). Se informa lo que manda el
+        # firmware, pero no sirve para decidir nada: ningún consumidor de
+        # NOPAL lo usa.
+        "lan_only": lan_mode == 0,
     }
 
 
