@@ -354,7 +354,7 @@ NOPAL is free and open source, and stays that way. If it saves you time in your 
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=fff)](https://ko-fi.com/nopal_dash)
 [![Donate with PayPal](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=fff)](https://www.paypal.com/donate/?hosted_button_id=WFK56JHFAR8TL)
 
-Contributions go toward hardware for compatibility testing — the boards and machines NOPAL can't support yet because nobody has one to test against. You can also help without spending anything by [registering hardware you already own](https://charlymigenes-ux.github.io/nopal/colabora/).
+Contributions go toward hardware for compatibility testing — the boards and machines NOPAL can't support yet because nobody has one to test against. You can also help without spending anything by [registering hardware you already own](https://nopal.world/colabora/).
 
 ---
 

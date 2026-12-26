@@ -3,8 +3,8 @@
 Capa de IA **opcional y desacoplada** del core de NOPAL.
 
 > La identidad visual del "MODO IA ACTIVADO" — paleta, fondo, logotipo y el
-> bloque de tarjetas de resumen — se planea aparte en
-> [MODO_IA_PLAN.md](MODO_IA_PLAN.md). Este documento cubre la capa que ya
+> bloque de tarjetas de resumen — se planea en la documentación interna del
+> proyecto (no publicada). Este documento cubre la capa que ya
 > existe y funciona.
 
 NOPAL no depende de ningún modelo ni proveedor. Habla contra cualquier servidor que
@@ -139,7 +139,8 @@ encender/apagar accesorios, activar escenas, crear o editar escenas, anuncios y 
 de la Matriz LED, alertas por máquina, encolar archivos, precalentar, pausar/reanudar/
 cancelar y asignar la bobina activa. Cada una pasa por tres controles, en este orden:
 
-1. **Authorization Policy** (ADR-006, `docs/SDD.md` §18.8): la acción declara su
+1. **Authorization Policy** (ADR-006, documented in the project's internal design
+   record): la acción declara su
    acción canónica de la política y la política decide con el usuario autenticado real
    y el recurso real (la máquina o el plugin). La IA no tiene una tabla de permisos
    propia: lo que un operador no puede hacer en el panel, tampoco lo logra pidiéndoselo
@@ -208,7 +209,7 @@ segundo es el que escala:
 #### Contrato de `AI_TOOLS`
 
 Cada herramienta de plugin se autoriza con la Authorization Policy de NOPAL
-(ADR-006, ver `docs/SDD.md` §18.8) antes de ejecutarse.
+(ADR-006, documented in the project's internal design record) antes de ejecutarse.
 
 ```python
 from backend.services.ai_tools import Tool

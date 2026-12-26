@@ -6,7 +6,7 @@ Thanks for considering a contribution — NOPAL grows through people testing it 
 
 - **Report a bug**: open an [issue](https://github.com/charlymigenes-ux/nopal/issues/new) with your OS, Python version, the machine/firmware involved, and steps to reproduce.
 - **Suggest a feature**: open an issue describing the problem it solves, not just the feature itself.
-- **Register hardware for testing**: if you have a printer, laser, CNC, or board NOPAL doesn't support yet, register it at [charlymigenes-ux.github.io/nopal/colabora](https://charlymigenes-ux.github.io/nopal/colabora/).
+- **Register hardware for testing**: if you have a printer, laser, CNC, or board NOPAL doesn't support yet, register it at [nopal.world/colabora](https://nopal.world/colabora/).
 - **Send a pull request**: fixes, new machine drivers, plugin improvements, docs, translations.
 
 ## Development setup

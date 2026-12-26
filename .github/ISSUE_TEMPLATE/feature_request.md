@@ -15,7 +15,7 @@ What you'd like NOPAL to do about it.
 Any other approaches you thought about, and why they're worse.
 
 **Would this need new hardware support?**
-If it involves a specific machine/board NOPAL doesn't talk to yet, consider registering it at [charlymigenes-ux.github.io/nopal/colabora](https://charlymigenes-ux.github.io/nopal/colabora/) too.
+If it involves a specific machine/board NOPAL doesn't talk to yet, consider registering it at [nopal.world/colabora](https://nopal.world/colabora/) too.
 
 **Additional context**
 Anything else — screenshots, links, similar features in other tools.
